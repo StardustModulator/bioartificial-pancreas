@@ -23,19 +23,263 @@ small{display:block;color:#466272}#count{padding:.6em 0}#filters{background:whit
 h2{font-size:15pt}table{font-size:9.5pt}a{font-weight:bold}th,td{padding:.57em}
 #interpreting-the-result,#what-must-an-implant-improve-on,#a-credible-type-2-development-target{break-before:page;margin-top:0}}
 </style><body><header id="top"><b>RESEARCH NOTEBOOK &nbsp; / &nbsp; DEC 2026</b><p>Bioartificial pancreas</p>Type 2 evidence and engineering priorities</header><nav>
-<a href="#type2">01 &nbsp; Type 2 evidence</a>
-<a href="#translation">02 &nbsp; Trial and sensor findings</a>
-<a href="#engineering">03 &nbsp; Instrument concept</a>
-<a href="#results">04 &nbsp; Diffusion model</a>
-<a href="#plan">05 &nbsp; Research plan</a>
-<a href="#evidence">06 &nbsp; Background studies</a>
-<a href="#family">07 &nbsp; Terminology</a>
-<a href="#search">08 &nbsp; Methods</a>
-<a href="#index">09 &nbsp; Search records</a>
+<a href="#experiment">01 &nbsp; Delay experiments</a>
+<a href="#type2">02 &nbsp; Type 2 evidence</a>
+<a href="#translation">03 &nbsp; Trial and sensor findings</a>
+<a href="#engineering">04 &nbsp; Instrument concept</a>
+<a href="#results">05 &nbsp; Diffusion model</a>
+<a href="#plan">06 &nbsp; Research plan</a>
+<a href="#evidence">07 &nbsp; Background studies</a>
+<a href="#family">08 &nbsp; Terminology</a>
+<a href="#search">09 &nbsp; Methods</a>
+<a href="#index">10 &nbsp; Search records</a>
 </nav>
+<section id="experiment"><h1 id="can-an-instrument-tell-where-a-delay-came-from">Can an instrument tell where a delay came from?</h1>
+<p><strong>Engineering decision • 25 December 2026</strong> Build the first cell-free prototype as a measurement instrument with a reference channel, reversible readouts and an interchangeable blank. Report changes in <strong>total transport delay</strong>. The simulations below show why attributing a delay to a membrane alone is premature. No physical prototype or implant has been tested.</p>
+<h2 id="why-timing-matters">Why timing matters</h2>
+<p>The original replay compared lags using slightly different timestamps. A second pass now requires a contiguous 30-minute history for every lag. Disagreement with the latest sensor rises with lag in all five traces even when comparison times are identical.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Trace</th>
+<th style="text-align: right;">Common timestamps</th>
+<th style="text-align: right;">5 min</th>
+<th style="text-align: right;">15 min</th>
+<th style="text-align: right;">30 min</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">2,299</td>
+<td style="text-align: right;">0.87%</td>
+<td style="text-align: right;">2.57%</td>
+<td style="text-align: right;">4.74%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">2,784</td>
+<td style="text-align: right;">2.01%</td>
+<td style="text-align: right;">4.63%</td>
+<td style="text-align: right;">7.76%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">1,382</td>
+<td style="text-align: right;">1.81%</td>
+<td style="text-align: right;">4.12%</td>
+<td style="text-align: right;">7.38%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">3,563</td>
+<td style="text-align: right;">1.04%</td>
+<td style="text-align: right;">2.50%</td>
+<td style="text-align: right;">4.35%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">2,827</td>
+<td style="text-align: right;">2.48%</td>
+<td style="text-align: right;">6.97%</td>
+<td style="text-align: right;">13.26%</td>
+</tr>
+</tbody>
+</table>
+<p>These figures describe artificially delayed sensor readings. They supply no estimate of delay in a physiological system. The next simulations are separate, using arbitrary time steps and synthetic inert tracer pulses.</p>
+<h2 id="experiment-1--swap-the-readouts">Experiment 1 · Swap the readouts</h2>
+<p>Imagine a tracer pulse splitting into a test path and a reference bypass. Read the test with sensor A and bypass with B, then reverse the readouts without moving the tubing. Define the pulse centroid as the signal-weighted mean sample index. With linear, time-invariant components, conserved pulse shapes up to gain and a complete observation window, centroids of convolved responses add.</p>
+<p>If path difference is P and relative sensor delay is S, the first difference is P + S and the reverse is P − S. Averaging cancels a stable S. Subtract the corresponding baseline to estimate the change. A shared inlet delay cancels within each orientation. This is a standard measurement principle. No priority claim is made.</p>
+<p>Each simulated component is a first-order filter with update fraction 1/(1 + delay). A unit pulse spans 12 of 180 samples. The 200 simulated fixtures use independent uniform baseline delays for common input [1,5], test [3,7], reference [1,3], A [6,9] and B [1,5]. Add independent Gaussian readout noise with standard deviation 0.0015. One baseline per fixture is shared across challenges. A flag means estimated increase ≥2 sample intervals. This is an illustrative threshold.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Injected change</th>
+<th style="text-align: right;">Single readout flags</th>
+<th style="text-align: right;">Paired flags</th>
+<th style="text-align: right;">Swap average flags</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No change</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Shared input +4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Sensor A +4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Material +4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="odd">
+<td>Material +4, sensor A −4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="even">
+<td>Test plumbing +4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="odd">
+<td>A changes by −5 only after swap</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">199</td>
+</tr>
+<tr class="even">
+<td>Material +1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong> The swap found a change masked by equal and opposite sensor drift. It failed almost every time A changed between orientations. No algorithm based solely on the path difference can distinguish equal additive delays from two components of that path. The swapped method also uses more observations. Compare equal acquisition time in physical testing.</p>
+<h2 id="experiment-2--repeat-in-reverse-order-with-a-blank">Experiment 2 · Repeat in reverse order with a blank</h2>
+<p>Simulate orientations A–B–B–A, where each letter names the test sensor. This makes the signs of sensor mismatch +, −, −, +. Their sum and first moment vanish, canceling constant and linear drift within a block in the ideal model. Repeat with an empty insert in the same test path. Subtract blank from sample, then compare with baseline. The simulation assumes identical plumbing and repeatable drift across insert blocks except where explicitly challenged.</p>
+<table>
+<thead>
+<tr class="header">
+<th>200 fixtures per case</th>
+<th style="text-align: right;">Balanced flags</th>
+<th style="text-align: right;">After blank</th>
+<th style="text-align: right;">After blank at 3× noise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No change</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Material +4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="odd">
+<td>Plumbing shared by test and blank +4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>A drifts +1.5 each step</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>A steps +5 halfway through</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Material +4, plumbing +4 and linear drift</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="odd">
+<td>Plumbing +4 only with sample installed</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="even">
+<td>Material exactly at +2 threshold</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">106</td>
+</tr>
+</tbody>
+</table>
+<p>A separate consistency check compared first and last orientation pairs. It marked a measurement indeterminate if any pair-average difference exceeded 1.5. This rejected 145/200 combined cases at nominal noise even though all flagged before rejection. It rejected zero sample-only plumbing cases at nominal noise. <strong>Do not adopt that check as a safety gate.</strong> It penalizes linear drift the balanced estimator already removes, yet misses stable bias. All counts above precede rejection. The raw files retain every run.</p>
+<h2 id="experiment-3--can-several-flow-rates-resolve-the-ambiguity">Experiment 3 · Can several flow rates resolve the ambiguity?</h2>
+<p>For a fixed additional volume, residence time scales as volume divided by flow. Suppose the change at normalized flow Q follows y(Q) = M + V/Q. M represents flow-independent delay. Fit the endpoints Q = 0.5 and 2 and hold out Q = 1. The fitted intercept is (4 times the fast-flow delay minus the slow-flow delay) divided by 3. The middle prediction is one third of the slow measurement plus two thirds of the fast measurement.</p>
+<p>For sensitivity analysis, resample independent errors from the 200 unchanged, nominal-noise, blank-corrected runs. There are 1,000 synthetic draws per scenario. The intervals are empirical percentiles of simulated estimates, never clinical confidence intervals.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Actual material change at Q = 1</th>
+<th style="text-align: right;">Fitted intercept without noise</th>
+<th style="text-align: right;">5th–95th percentile</th>
+<th style="text-align: right;">Flags / 1,000</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Constant material +4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.54–4.48</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td>Extra plumbing 4/Q</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.47–0.47</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Both</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.58–4.48</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td>Plumbing follows 4/Q^0.3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.69</td>
+<td style="text-align: right;">2.23–3.18</td>
+<td style="text-align: right;">992</td>
+</tr>
+<tr class="odd">
+<td>Material follows 0.8 + 3.2/Q</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.34–1.32</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The important counterexample.</strong> A material response of 0.8 + 3.2/Q has exactly the same response at every flow as a constant material term of 0.8 plus a plumbing term of 3.2/Q. The middle residual is zero without noise. Collecting more flow points alone cannot separate the two. In the weak flow-scaling example only 2/1,000 middle residuals exceeded one unit, despite 992 false material flags. A good fit is insufficient evidence of cause.</p>
+<h2 id="physical-validation-decision">Physical validation decision</h2>
+<p>Move the measurement boundaries closer to the passive insert. Put independent upstream and downstream optical measurement points immediately at its interfaces and log a separate flow meter. Preserve a reference bypass and a geometry-matched blank. Any trapped volume inside the measurement boundaries remains indistinguishable from the insert without additional evidence.</p>
+<ol type="1">
+<li>Start with a transparent inert loop, water and a suitable nonhazardous optical tracer. Use no biological material. Record input, output, actual flow, instrument IDs, switching times, temperature, sample identity and unsmoothed traces.</li>
+<li>With coded fixtures, independently vary external tubing volume, internal blank volume and a passive delay element. Include swaps, interrupted signals and recovery tails. Randomize order. Test whether swapping sensors itself changes the fluid path.</li>
+<li>Measure baseline variation on separate days and assemblies before setting acceptance limits. Reject invalid traces for clipping, missing timestamps, bubbles or incomplete pulse recovery based on independently calibrated checks. Log all exclusions.</li>
+<li>Freeze the estimators and limits before testing held-out assemblies. Compare equal-duration single, paired, swapped and localized configurations. Report test–retest spread, timing error, flag counts, invalid fraction, area recovery and failures per assembly. Count assemblies, not individual samples, as replicates.</li>
+<li>Continue only if the localized estimator resolves a known insert change beyond calibrated uncertainty when tubing changes independently. Otherwise retain total delay as the only justified output. No membrane, oxygenation, immune or therapeutic claim follows from this bench test.</li>
+</ol>
+<p>Limitations include linear filters, finite windows, independent noise, a shared baseline, ideal switches and an arbitrary threshold. The flow experiment assumes identically distributed delays in the error resampling. It tests sensitivity to model structure. Biological uptake, blood flow, secretion, fibrosis, fouling and sensor calibration in tissue are outside these simulations.</p>
+<a href="#top">↑ Contents</a></section>
 <section id="type2"><h1 id="type-2-diabetes-and-the-bioartificial-pancreas">Type 2 diabetes and the bioartificial pancreas</h1>
-<p><strong>Research brief • 25 December 2026</strong><br />
-The strongest type 2 cell replacement signal in this review comes from a single transplant recipient. The team did not use a protective implant. No study assessed here demonstrates a permanent cure with a protected device. Establishing a durable advantage over existing treatment is the central design challenge.</p>
+<p><strong>Research brief • 25 December 2026</strong> The strongest type 2 cell replacement signal in this review comes from a single transplant recipient. The team did not use a protective implant. No study assessed here demonstrates a permanent cure with a protected device. Establishing a durable advantage over existing treatment is the central design challenge.</p>
 <h2 id="who-might-benefit">Who might benefit?</h2>
 <p>Type 2 diabetes combines inadequate insulin secretion and varying degrees of resistance to insulin. During early compensation the body may produce substantial insulin. Later, an impaired secretory response can become the limiting factor. An implant adds secretory capacity but still faces the recipient's metabolic demand. Device research should separate severe insulin deficiency from high demand with substantial preserved secretion. Both may coexist. Medication use alone does not distinguish them.</p>
 <p><a href="https://pubmed.ncbi.nlm.nih.gov/37170783/">Verhoeff et al.</a> discuss diabetes subtypes as research hypotheses. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13813487/">Tian et al.</a> review the metabolic stress and insulin resistance facing replacement cells. Neither establishes a validated recipient selection rule. For whole-organ transplantation, an <a href="https://pubmed.ncbi.nlm.nih.gov/42150118/">international transplant meeting report</a> highlights the difficulty of even defining comparable type 2 populations.</p>

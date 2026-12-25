@@ -8,7 +8,7 @@ import sys
 from weasyprint import HTML
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTERS = dict(type2='Type 2 evidence', translation='Trial and sensor findings',
+CHAPTERS = dict(experiment='Delay experiments', type2='Type 2 evidence', translation='Trial and sensor findings',
                 engineering='Instrument concept', results='Diffusion model',
                 plan='Research plan', evidence='Background studies',
                 family='Terminology', search='Methods', index='Search records')

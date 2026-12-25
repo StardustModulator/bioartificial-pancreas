@@ -1,0 +1,6 @@
+scenario,truth,reference_delay,noiseless_intercept,mid_residual,draws,flags,p05,p95,large_residual
+material,4,4.0,4.0,0.0,1000,1000,3.54,4.484,0
+plumbing,0,4.0,0.0,0.0,1000,0,-0.47,0.474,0
+both,4,8.0,4.0,0.0,1000,1000,3.577,4.479,0
+weak_flow_scaling,0,4.0,2.69,0.192,1000,992,2.233,3.184,2
+flow_sensitive_material,4,4.0,0.8,0.0,1000,0,0.335,1.319,0

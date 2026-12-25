@@ -1,0 +1,978 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bioartificial pancreas | Research notebook</title><style>
+*{box-sizing:border-box}
+body{margin:auto;color:#183045;font:17px/1.58 "DejaVu Sans",sans-serif;max-width:1040px;padding:4vw}
+header{padding:2.25em;background:#103146;color:white;border-radius:12px}
+header b{letter-spacing:.12em;color:#7cdfcd;font-size:.82em}
+header p{font-size:2.1em;line-height:1.12;letter-spacing:-.03em;margin:.45em 0}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:.6em;margin-top:1em}
+nav a{background:#ebf5f4;padding:12px;text-decoration:none;border-radius:8px}
+h1,h2,h3{color:#103146;line-height:1.22;letter-spacing:-.025em;break-after:avoid}
+h1{border-top:4px solid #168579;padding-top:.5em;margin-top:1.7em}h2{margin-top:1.4em;color:#116559}
+a{color:#07685b;text-underline-offset:3px}table{border-collapse:collapse;font-size:.86em;width:100%}
+th,td{text-align:left;padding:.65em;vertical-align:top;border:1px solid #dbe5e9}
+th{background:#15394a;color:white}tr:nth-child(even){background:#f1f7f7}
+tr,li{break-inside:avoid}li{margin-bottom:.65em}pre{overflow:auto;font-size:.86em}
+input,select{font:inherit;border:1px solid #98bcb3;padding:.5em;max-width:100%}
+article{padding:.85em 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+small{display:block;color:#466272}#count{padding:.6em 0}#filters{background:white;position:sticky;top:0;padding:.6em 0}
+@media(max-width:760px){table{overflow:auto;display:block}td{min-width:9em}header{padding:1em}}
+@page{size:A4;margin:18mm 17mm 19mm;@top-left{content:"RESEARCH     /     TYPE 2 DIABETES";color:#166359;font:8pt "DejaVu Sans";letter-spacing:1pt}
+@bottom-left{content:"Evidence brief      •      25 December 2026";font:8pt "DejaVu Sans";color:#486475}
+@bottom-right{content:counter(page);font:8pt "DejaVu Sans"}}
+@media print{body{padding:0;font-size:10.5pt;line-height:1.46}h1{font-size:19pt;margin-top:0}
+h2{font-size:15pt}table{font-size:9.5pt}a{font-weight:bold}th,td{padding:.57em}
+#interpreting-the-result,#what-must-an-implant-improve-on,#a-credible-type-2-development-target{break-before:page;margin-top:0}}
+</style><body><header id="top"><b>RESEARCH NOTEBOOK &nbsp; / &nbsp; DEC 2026</b><p>Bioartificial pancreas</p>Type 2 evidence and engineering priorities</header><nav>
+<a href="#type2">01 &nbsp; Type 2 evidence</a>
+<a href="#translation">02 &nbsp; Trial and sensor findings</a>
+<a href="#engineering">03 &nbsp; Instrument concept</a>
+<a href="#results">04 &nbsp; Diffusion model</a>
+<a href="#plan">05 &nbsp; Research plan</a>
+<a href="#evidence">06 &nbsp; Background studies</a>
+<a href="#family">07 &nbsp; Terminology</a>
+<a href="#search">08 &nbsp; Methods</a>
+<a href="#index">09 &nbsp; Search records</a>
+</nav>
+<section id="type2"><h1 id="type-2-diabetes-and-the-bioartificial-pancreas">Type 2 diabetes and the bioartificial pancreas</h1>
+<p><strong>Research brief • 25 December 2026</strong><br />
+The strongest type 2 cell replacement signal in this review comes from a single transplant recipient. The team did not use a protective implant. No study assessed here demonstrates a permanent cure with a protected device. Establishing a durable advantage over existing treatment is the central design challenge.</p>
+<h2 id="who-might-benefit">Who might benefit?</h2>
+<p>Type 2 diabetes combines inadequate insulin secretion and varying degrees of resistance to insulin. During early compensation the body may produce substantial insulin. Later, an impaired secretory response can become the limiting factor. An implant adds secretory capacity but still faces the recipient's metabolic demand. Device research should separate severe insulin deficiency from high demand with substantial preserved secretion. Both may coexist. Medication use alone does not distinguish them.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/37170783/">Verhoeff et al.</a> discuss diabetes subtypes as research hypotheses. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13813487/">Tian et al.</a> review the metabolic stress and insulin resistance facing replacement cells. Neither establishes a validated recipient selection rule. For whole-organ transplantation, an <a href="https://pubmed.ncbi.nlm.nih.gov/42150118/">international transplant meeting report</a> highlights the difficulty of even defining comparable type 2 populations.</p>
+<h2 id="what-happened-in-the-shanghai-study">What happened in the Shanghai study?</h2>
+<p>The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11058776/">Wu et al. case report</a> describes the following sequence in Figure 1 and the accompanying text.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline</td>
+<td>A 59-year-old man with 25 years of type 2 diabetes had already received a kidney transplant. He used immune-suppressing medication, retained insulin secretion and had an HbA1c of 6.6%.</td>
+</tr>
+<tr class="even">
+<td>Intervention</td>
+<td>Investigators infused islet tissue derived from his own cells into the portal circulation. No retrievable protective device was involved.</td>
+</tr>
+<tr class="odd">
+<td>Week 11</td>
+<td>Exogenous insulin was withdrawn under supervision. Oral glucose-lowering treatment continued.</td>
+</tr>
+<tr class="even">
+<td>Weeks 48 and 56</td>
+<td>Acarbose and metformin were discontinued respectively.</td>
+</tr>
+<tr class="odd">
+<td>Week 116</td>
+<td>The report describes maintained improvement, with HbA1c of 4.6% at week 113 and no detected tumor during follow-up. Neither lifetime safety nor a general treatment effect can be inferred.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interpreting-the-result">Interpreting the result</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11310020/">Scholz et al.</a> question how much of the early improvement came from the graft. C-peptide measured in circulation could originate from either the recipient's pancreas or the graft. Appetite, body weight and immune medications also changed. Baseline HbA1c was already relatively low. Later improvements warrant study, but a single uncontrolled case cannot estimate a success rate or establish freedom from systemic immunosuppression.</p>
+<p>Insulin independence, discontinuation of all glucose-lowering medication and remission are distinct endpoints. The <a href="https://pubmed.ncbi.nlm.nih.gov/34462270/">international consensus</a> usually defines remission as HbA1c below 6.5% measured at least three months after cessation of glucose-lowering medication. Relapse remains possible and continued monitoring matters. A clinical endpoint should never create pressure to withdraw beneficial medication.</p>
+<h2 id="a-separate-registered-experiment">A separate registered experiment</h2>
+<p><a href="https://clinicaltrials.gov/study/NCT07118475">Shanghai Zhongshan Hospital, NCT07118475</a> describes an early phase 1, open-label, single-group study of autologous cell replacement in insulin-dependent type 2 diabetes with limited secretory reserve. The registry lists invitation-only enrollment, an estimated 24 participants and no posted results. Primary measures include treatment-related adverse events and hypoglycemia over one year. Its cell source and transplant site differ from the published case. This is a lead for monitoring, without an efficacy estimate.</p>
+<p>The <a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-cellular-therapy-treat-patients-type-1-diabetes">FDA Lantidra decision</a> covers selected adults with type 1 diabetes and repeated severe hypoglycemia. <a href="https://clinicaltrials.gov/study/NCT05791201">VX-264</a> also specifies type 1 despite appearing in type 2 searches. Registry hits need manual population checks.</p>
+<h2 id="what-must-an-implant-improve-on">What must an implant improve on?</h2>
+<p>Each result is a within-study comparison. None directly compared an implant with current care.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Population and evidence</th>
+<th>Result</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adults on basal insulin without mealtime insulin, <a href="https://pubmed.ncbi.nlm.nih.gov/34077499/">MOBILE</a>, n = 175</td>
+<td>Continuous glucose monitoring improved HbA1c by an adjusted 0.4 percentage points and time in 70–180 mg/dL by 15 points vs meter monitoring at eight months.</td>
+<td>Account for effects of monitoring itself.</td>
+</tr>
+<tr class="even">
+<td>Insulin-treated adults, <a href="https://pubmed.ncbi.nlm.nih.gov/40105270/">2IQP</a>, n = 319</td>
+<td>Both groups had sensors. Automated delivery improved HbA1c by 0.6 percentage points (95% CI 0.4–0.8) and time in range by 14 points (11–17), about 3 hours 22 minutes per day over 13 weeks. One severe low occurred in the automated group.</td>
+<td>Include contemporary automation. A <a href="https://pubmed.ncbi.nlm.nih.gov/40953318/">secondary analysis</a> found benefit across C-peptide groups. It shares participants.</td>
+</tr>
+<tr class="odd">
+<td>Recent type 2 diabetes without insulin, <a href="https://pubmed.ncbi.nlm.nih.gov/29221645/">DiRECT</a></td>
+<td>Remission with structured weight management vs usual care was 68/149 vs 6/149 at one year and <a href="https://pubmed.ncbi.nlm.nih.gov/30852132/">53/149 vs 5/149 at two</a>. At <a href="https://pubmed.ncbi.nlm.nih.gov/38423026/">five years</a>, 11/85 assessed extension participants were in remission.</td>
+<td>Original participants aged 20–65 had BMI 27–45 and diabetes under six years. The extension is selected.</td>
+</tr>
+<tr class="even">
+<td>Chronic kidney disease and type 2 diabetes, <a href="https://pubmed.ncbi.nlm.nih.gov/38785209/">FLOW</a></td>
+<td>Semaglutide vs placebo yielded 331 vs 410 primary kidney or cardiovascular composite events, hazard ratio 0.76 (95% CI 0.66–0.88).</td>
+<td>Measure organ protection separately from insulin reduction.</td>
+</tr>
+<tr class="odd">
+<td>Diabetes and obesity, <a href="https://pubmed.ncbi.nlm.nih.gov/38411644/">ARMMS-T2D</a></td>
+<td>Seven-year remission was 18.2% after metabolic surgery vs 6.2% in medical/lifestyle arms. Anemia, fractures and gastrointestinal events were more common after surgery.</td>
+<td>Long follow-up reveals both durability and delayed harms. Historical comparators differ from today's treatment.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-credible-type-2-development-target">A credible type 2 development target</h2>
+<p>Define the population by residual insulin production, metabolic demand, kidney status and baseline treatment burden. Separate recipients already taking immune drugs from those who would start solely for the implant. Establish the benefit achievable with contemporary care before estimating the additional value of surgery.</p>
+<ul>
+<li><strong>Benefit.</strong> Predefine clinically meaningful changes in severe hypoglycemia, glucose profiles, insulin requirements and daily burden. A higher C-peptide value alone is insufficient.</li>
+<li><strong>Cost of benefit.</strong> Record procedures, infection, organ toxicity, repeat interventions, device maintenance, retrieval failures and loss of function. Follow even participants whose implants fail.</li>
+<li><strong>Durability.</strong> Evaluate prespecified endpoints over months and years. Report changing numbers of participants, missing measurements and reasons for withdrawal.</li>
+<li><strong>Evidence threshold.</strong> Seek independent replication, a comparative study with contemporary care, and credible evidence of long-term safety. A single success cannot justify a human prototype.</li>
+</ul>
+<p>The 2026 ADA standards provide context for choosing comparators. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690173/">technology §7.25</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690172/">weight management §8.5</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185/">medications §9.7–9.10</a>. They cover automated delivery for insulin users, sustained weight management where indicated and therapies with heart and kidney benefits.</p>
+<p><strong>Decision for this project.</strong> First investigate whether an independent reference measurement can distinguish deterioration of transport from drift in an instrument. Use a cell-free engineering benchmark. Keep the clinical outcome question separate from bench performance. Human use would require formal regulatory, clinical and ethics oversight.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="translation"><h1 id="what-the-device-results-imply">What the device results imply</h1>
+<h2 id="count-failures-alongside-surviving-cells">Count failures alongside surviving cells</h2>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/29288549/">βAir</a> sustained cells in four adults for three to six months. A refillable oxygen supply coexisted with minute circulating C-peptide, no measurable metabolic improvement, fibrosis, amyloid and a blunted response in retrieved devices. Oxygen deserves measurement alongside transfer and function.</p>
+<p>Both <a href="https://clinicaltrials.gov/study/NCT02239354?tab=results">VC-01 studies</a> list insufficient functional engraftment as the termination reason. In the <a href="https://clinicaltrials.gov/study/NCT04678557?tab=results">second study</a>, 31 enrolled. Only one person in cohort 2 had a calculable change in stimulated C-peptide area under the curve. Cohort 1's evaluable sentinel devices showed viable cells relative to animal model expectations as follows.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Week</th>
+<th style="text-align: right;">People</th>
+<th style="text-align: right;">Test units</th>
+<th style="text-align: right;">Percent of animal expectation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">18.27</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">7.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.02</td>
+</tr>
+</tbody>
+</table>
+<p>The percentages measure a ratio to an animal benchmark. They cannot estimate the surviving fraction of the original human graft. Very low-survival units were excluded. The changing sample prevents fitting a reliable decay curve. Retain failed and unavailable samples in future accounting.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/35028608/">VC-02</a> allowed vessel ingrowth. Investigators found engraftment and insulin expression in 63% of explanted units and circulating C-peptide in 6/17 people. Surgical and drug-related adverse events occurred. A <a href="https://pubmed.ncbi.nlm.nih.gov/38012450/">later report</a> found 3/10 reached stimulated C-peptide ≥0.1 nmol/L from month six. The strongest responder moved from 55% to 85% time in range at month 12. Neither device counts nor the best individual response give the success rate per person. <a href="https://clinicaltrials.gov/study/NCT05791201">VX-264</a> listed seven enrolled, active but not recruiting and no posted results. Avoid assigning an unreported failure mechanism.</p>
+<h2 id="translational-signals">Translational signals</h2>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/40789835/">Pham, 2025</a> reported reversal of diabetes for up to three months in rats with an oxygen-generating chamber. Human durability and maintenance remain open.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/39557121/">Photiadis, 2025</a> studied a vascular device in three nondiabetic swine for 30 days. Recovery of functional tissue does not establish disease control or long-term patency.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/38488241/">Emerson, 2024</a> demonstrated spatial MRI-based oxygen measurement in vitro. A high oxygen reading can also reflect reduced consumption after cell loss.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/43081837/">Hara, 2026</a> reported poorer graft performance in mice involving human islet amyloid polypeptide. The βAir findings support measuring intrinsic cell stress but cannot establish causality.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/39328250/">de Jongh, 2024</a> interviewed 24 people with type 1 diabetes. Burden, risk, location, follow-up and access mattered. Repeat this assessment in the intended population.</li>
+</ul>
+<h2 id="real-glucose-data-and-simulated-readout-delay">Real glucose data and simulated readout delay</h2>
+<p>The <a href="https://github.com/cran/iglu/blob/cfadbeff406fc7603c84ca3ba8dec85c8f6de177/man/example_data_5_subject.Rd">iglu study description</a> describes five non-insulin users with type 2 diabetes selected for elevated oxygen desaturation during sleep. We used 13,866 public Dexcom G4 readings. No participant was wearing a cell implant.</p>
+<p>How often does a stale reading disagree with the latest reading about whether glucose exceeds 180 mg/dL? The current sensor is a comparison signal, not a blood reference. This analysis tests display timing only.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Trace</th>
+<th style="text-align: right;">Readings</th>
+<th style="text-align: right;">Mean mg/dL</th>
+<th style="text-align: right;">Readings 70–180</th>
+<th style="text-align: right;">5 min disagreement</th>
+<th style="text-align: right;">15 min</th>
+<th style="text-align: right;">30 min</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">2,915</td>
+<td style="text-align: right;">123.7</td>
+<td style="text-align: right;">91.66%</td>
+<td style="text-align: right;">0.99%</td>
+<td style="text-align: right;">2.76%</td>
+<td style="text-align: right;">4.74%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">2,829</td>
+<td style="text-align: right;">218.5</td>
+<td style="text-align: right;">26.44%</td>
+<td style="text-align: right;">2.06%</td>
+<td style="text-align: right;">4.78%</td>
+<td style="text-align: right;">7.76%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">1,533</td>
+<td style="text-align: right;">154.0</td>
+<td style="text-align: right;">81.34%</td>
+<td style="text-align: right;">2.00%</td>
+<td style="text-align: right;">4.15%</td>
+<td style="text-align: right;">7.38%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">3,664</td>
+<td style="text-align: right;">129.7</td>
+<td style="text-align: right;">95.11%</td>
+<td style="text-align: right;">1.04%</td>
+<td style="text-align: right;">2.49%</td>
+<td style="text-align: right;">4.35%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">2,925</td>
+<td style="text-align: right;">174.6</td>
+<td style="text-align: right;">62.12%</td>
+<td style="text-align: right;">2.58%</td>
+<td style="text-align: right;">7.23%</td>
+<td style="text-align: right;">13.26%</td>
+</tr>
+</tbody>
+</table>
+<p>Trace 2 had the highest mean. Trace 5 had the greatest timing sensitivity. At 15 minutes it missed 104 high readings and remained high for 104 readings already back to 180 or below. Total counts were exactly right yet 208/2,875 timestamps disagreed. Report misses and stale highs separately. These are correlated readings, not independent clinical events.</p>
+<p>The source had no duplicate within-person timestamps or missing row values. One gap exceeded 160 hours. We required every intervening interval to be 270–330 seconds and never filled gaps. Each lag therefore uses a slightly different sample. Range fractions use observed readings. Low readings were too sparse for safety inference. Sensor delay, tissue transport, secretion and insulin action must remain separate. No dosing decisions follow from this analysis.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="engineering"><h1 id="engineering-review-and-risk-register">Engineering review and risk register</h1>
+<p>Blood supply → tissue → device interface → living tissue → secretion → return transport → systemic action. Glucose must arrive, oxygen must sustain metabolism, insulin must leave and secretion must fall when glucose falls. Slow recovery deserves as much attention as slow onset. A single downstream value conflates multiple delays.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Architecture</th>
+<th>Intended benefit</th>
+<th>Key cost</th>
+<th>Discriminating evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Free intraportal islets</td>
+<td>Vascular exchange</td>
+<td>Inflammation, immune drugs, poor retrieval</td>
+<td>Clinical endpoints and organ toxicity</td>
+</tr>
+<tr class="even">
+<td>Closed planar chamber</td>
+<td>Recovery and containment</td>
+<td>Footprint, seal failure, tissue reaction</td>
+<td>Aged transfer curves, integrity and retrieval accounting</td>
+</tr>
+<tr class="odd">
+<td>Microcapsules</td>
+<td>Distributed surface</td>
+<td>Aggregation, migration, difficult removal</td>
+<td>Worst local supply and fraction recovered</td>
+</tr>
+<tr class="even">
+<td>Open scaffold</td>
+<td>Vessel ingrowth</td>
+<td>Immune access and explant injury</td>
+<td>Perfusion and functional mass with drug burden</td>
+</tr>
+<tr class="odd">
+<td>Oxygen-assisted chamber</td>
+<td>Control of local supply</td>
+<td>Maintenance and power dependency</td>
+<td>Interrupted supply and other solutes</td>
+</tr>
+<tr class="even">
+<td>Blood-perfused device</td>
+<td>High exchange</td>
+<td>Clotting, bleeding, occlusion</td>
+<td>Hemocompatibility and long-term patency</td>
+</tr>
+<tr class="odd">
+<td>Immune-modified cells</td>
+<td>Less reliance on isolation</td>
+<td>Surveillance and growth risks</td>
+<td>Independent long-term containment and safety evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Cell exclusion does not guarantee exclusion of soluble mediators. Fibrosis can occur without antigen-specific rejection. Alloimmunity, recurrent type 1 autoimmunity and foreign-body response require separate evidence. Retrieval must include escaped material and tissue injury.</p>
+<h2 id="paired-measurement-concept">Paired measurement concept</h2>
+<p>Proposed instrument for a <strong>cell-free</strong> tabletop test. Use a shared input, reference bypass, interchangeable passive test section, independent flow measurement and time-synchronized optical readouts of inert tracer. Record raw time, temperature, flow, instrument identity, commanded changes and measured input separately. An automated switch can randomize the order of repeated transitions. No patient connection, drug delivery or therapeutic controller.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Expected signal</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Added transport resistance</td>
+<td>Slower test response with stable bypass</td>
+<td>Hold flow and fixture volume constant</td>
+</tr>
+<tr class="even">
+<td>Instrument offset</td>
+<td>Shift follows instrument</td>
+<td>Swap sensors, check stable reference</td>
+</tr>
+<tr class="odd">
+<td>Extra volume</td>
+<td>Slower arrival varying with flow</td>
+<td>Blank fixture, independent flow meter</td>
+</tr>
+<tr class="even">
+<td>Frozen signal or dropout</td>
+<td>Flat or missing samples</td>
+<td>Distinct invalid state and timestamps</td>
+</tr>
+<tr class="odd">
+<td>Preferential leak</td>
+<td>Early arrival and distorted tail</td>
+<td>Check mixing and routing</td>
+</tr>
+</tbody>
+</table>
+<p>Compare downstream-only, paired and flow-aware estimates. Measure rise and fall times to 50% and 90%, integrated recovery, missed faults, false alarms and indeterminate rate. Split data by assembly and day before fitting. Hold out combined faults and unseen geometry. Size validation from independent pilot variability and a prespecified worthwhile effect. Repeated readings on one fixture are correlated. If gains disappear on held-out fixtures or cannot exceed uncertainty, simplify or add a measurement. A tracer cannot establish living tissue performance.</p>
+<h2 id="safety-work-for-a-future-regulated-collaboration">Safety work for a future regulated collaboration</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Hazard</th>
+<th>Failure of an apparently reassuring measurement</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cell loss</td>
+<td>Bulk signal misses depleted regions</td>
+<td>Spatial and independent functional assessment</td>
+</tr>
+<tr class="even">
+<td>Delayed secretion</td>
+<td>Average glucose conceals severe lows</td>
+<td>Recovery kinetics and adjudicated events</td>
+</tr>
+<tr class="odd">
+<td>Immune injury or scarring</td>
+<td>Intact shell acquires a hostile exterior</td>
+<td>Functional history paired to independent pathology</td>
+</tr>
+<tr class="even">
+<td>Growth or escape</td>
+<td>Unsafe tissue may still secrete</td>
+<td>Identity, containment, surveillance, retrieval</td>
+</tr>
+<tr class="odd">
+<td>Infection or damage</td>
+<td>Normal output can precede a complication</td>
+<td>Biocompatibility, integrity, sterility and clinical rescue planning</td>
+</tr>
+<tr class="even">
+<td>Power or sensor failure</td>
+<td>Stale readings look normal</td>
+<td>Invalid state and independent reference</td>
+</tr>
+<tr class="odd">
+<td>Burden</td>
+<td>A working device demands frequent intervention</td>
+<td>Time, cost, replacements and reported experience</td>
+</tr>
+</tbody>
+</table>
+<p>Engage clinical, engineering, biomaterials, transplant immunology, statistical, regulatory and patient expertise. Obtain jurisdiction-specific combination product classification. ISO 14971 and ISO 10993 inform risk and biological evaluation. Assess software, electrical and usability standards for the intended use. Device compliance alone cannot establish cell product safety.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="results"><h1 id="dimensionless-transport-model">Dimensionless transport model</h1>
+<p>Can resistance outside a thinner slab erase the advantage of a shorter diffusion path? These illustrative calculations use arbitrary ratios. They predict neither viable cell numbers nor a safe implant geometry.</p>
+<h2 id="derivation">Derivation</h2>
+<p>Consider half a symmetric slab, center x = 0 and surface x = L. With steady uniform consumption q, constant diffusivity D, no flow and zero central flux, D C″ = q. Integration gives a surface-to-center drop qL²/(2D). Each surface supplies flux qL. External passive resistance R adds qLR from bulk to surface. R has units of time per length.</p>
+<p>Use reference half-thickness L₀, demand q₀ and diffusivity D₀. Define h = L/L₀, d = D/D₀, m = q/q₀ and r = RD₀/L₀. Divide by q₀L₀²/(2D₀). The total drop is <strong>m(h²/d + 2rh)</strong>. Face area at fixed volume scales as 1/h. Internal diffusion time scales as h²/d. It excludes the boundary, secretion kinetics and circulation. Different solutes need separate parameters.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">h</th>
+<th style="text-align: right;">r</th>
+<th style="text-align: right;">Area</th>
+<th style="text-align: right;">Internal drop</th>
+<th style="text-align: right;">External drop</th>
+<th style="text-align: right;">Total drop</th>
+<th style="text-align: right;">Internal time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>For m = d = 1 the reference h = 1, r = 0.5 has total 2. A half-thickness design breaks even at r = 1.75. At r = 2 its drop is 12.5% higher despite twice the area. Thinning always helps at equal resistance. The calculation does not imply that thinning increases resistance.</p>
+<p>Doubling demand doubles both drops. Halving internal diffusivity doubles the internal term alone. At h = 0.5 and r = 2 the external layer causes 89% of the drop. At h = 2 and r = 0.5 the internal term accounts for 67%. The regimes call for different interventions.</p>
+<p>At h = d = 1 both (m = 1, r = 0.5) and (m = 2, r = 0) give a drop of 2. Independent flux could discriminate these cases. Lower consumption due to cell loss could improve central oxygen and mislead a monitoring system.</p>
+<p>Real tissue has nonuniform consumption, aggregates, evolving vascular supply and fibrosis. A predicted drop greater than available bulk concentration indicates model breakdown. Never interpret it as negative oxygen. Reproduce with <code>python3 tools/model.py</code>.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="plan"><h1 id="research-program--first-90-days">Research program · first 90 days</h1>
+<p>Time estimates are planning assumptions. A cell-free measurement project can yield evidence without manufacturing cells or exposing anyone to an implant. For type 2 diabetes, first ask how much burden remains in a defined insulin-deficient population after optimized care. Stratify by demand, immune drugs and residual secretion. Insulin dose alone cannot define those groups.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Days</th>
+<th>Work</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–14</td>
+<td>Verify cohorts, negative results and safety tables with a clinician and librarian. Define patient priorities.</td>
+<td>Revise the question if comparative benefit is unclear.</td>
+</tr>
+<tr class="even">
+<td>15–30</td>
+<td>Compare transport models and instrument requirements. Review prior art.</td>
+<td>Identify what cannot be inferred. Drop a novelty claim if equivalent work exists.</td>
+</tr>
+<tr class="odd">
+<td>31–50</td>
+<td>Characterize blank, bypass and passive channels in an inert bench setup.</td>
+<td>Measure calibration, clock error, drift and fixture delay. Redesign if fixture effects dominate.</td>
+</tr>
+<tr class="even">
+<td>51–70</td>
+<td>Independent operator introduces blinded disturbances. Compare baselines on held-out runs.</td>
+<td>Record errors, uncertainty and refusals to classify. Stop if improvement is within uncertainty.</td>
+</tr>
+<tr class="odd">
+<td>71–90</td>
+<td>Seek independent replication, regulatory and clinical review.</td>
+<td>Share negative and positive outcomes. Refine, share a benchmark or discontinue.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="expertise-to-seek">Expertise to seek</h2>
+<ul>
+<li>Alberta/Edmonton and the Clinical Islet Transplantation Consortium. Which early measures predict long-term freedom from severe events after insulin resumes?</li>
+<li>Uppsala and Dresden oxygenated device investigators. Can anonymized transfer, oxygenation, function and pathology histories be paired? Which devices were unevaluable?</li>
+<li>Vancouver and Brussels PEC-Direct teams. How much variability is within a person versus between people? What fraction was sampled?</li>
+<li>MIT/Boston and Rice biomaterials groups. Do geometry effects persist after accounting for species, site and surface area?</li>
+<li>Shanghai case investigators and the distinct Zhongshan study. Seek longer follow-up, medication trajectories, residual secretion, failures and harms.</li>
+<li>Diabetes technology and transplant centers in the intended jurisdiction. What residual burden and follow-up resources justify a surgical intervention?</li>
+</ul>
+<p>These are literature leads. No partnerships, approval or availability are implied.</p>
+<h2 id="milestones-and-novelty">Milestones and novelty</h2>
+<p>First show replicable measurement improvement over conventional tracer tests. Then investigate whether delay and deterioration improve at equal functional load, footprint and maintenance. A clinical claim requires contemporary comparison, full safety denominators, severe events, time in range, time below 70 and 54 mg/dL, insulin use, stimulated C-peptide paired with glucose, burden, removals and deaths at comparable intervals including one, two and five years. See the <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Igls+criteria+beta+cell+replacement+Rickels">Igls criteria</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/31177185/">international CGM consensus</a>.</p>
+<p>Search <a href="https://patents.google.com/">Google Patents</a>, <a href="https://worldwide.espacenet.com/">Espacenet</a> and <a href="https://patentscope.wipo.int/">PATENTSCOPE</a> for islet chambers, perfusion, reference channels, tracer recovery, fouling, oxygen sensing, retrieval and mass transfer. Include dialysis and bioreactor monitors. Chart independent claims, earliest priority, families, jurisdictions and legal status against each proposed feature. Patentability and freedom to operate are separate, unresolved questions.</p>
+<p>Compare annual cost per person benefiting, including failed production, travel, monitoring, drugs, repeat procedures, support hardware, rescue care and removals. Vary useful lifetime first. Record unknown prices explicitly.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="evidence"><h1 id="evidence-map--from-secretion-to-durable-benefit">Evidence map · From secretion to durable benefit</h1>
+<p><strong>Clinical question.</strong> In people with severe insulin deficiency despite optimized care, can an engineered cell implant sustain glucose control and reduce severe lows with acceptable risks? Type 1 evidence tests feasibility. Type 2 requires separate confirmation. Whole cells, encapsulated tissue, free infusions and electronic pumps are different interventions. Most results below come from small selected populations.</p>
+<h2 id="the-unprotected-graft-benchmark">The unprotected graft benchmark</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Study</th>
+<th>Finding</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/10911004/">Edmonton, 2000</a></td>
+<td>Seven participants became insulin independent during early follow-up using donor islets.</td>
+<td>Multiple donors and ongoing immune therapy, even without glucocorticoids.</td>
+</tr>
+<tr class="even">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/15983207/">Ryan, 2005</a></td>
+<td>In longer Edmonton experience, roughly 10% were insulin independent at five years while about 80% retained C-peptide.</td>
+<td>A historical cohort. Surviving cells and sufficient function are different outcomes.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/27208344/">CIT-07, Hering 2016</a></td>
+<td>Of 48 high-risk adults, 42 achieved HbA1c below 7% without severe events from day 28 to 365. About 71% met the two-year endpoint. Insulin independence was about 52% and 42% respectively.</td>
+<td>Single-arm study. Five required transfusions after bleeding. Kidney function decreased. Benefit can persist with supplemental insulin.</td>
+</tr>
+<tr class="even">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/29776895/">TRIMECO, 2018</a></td>
+<td>Randomized immediate vs delayed transplantation favored the immediate group for a high modified beta score at six months.</td>
+<td>Short metabolic comparison including kidney transplant recipients. Historical insulin therapy comparator.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-cellular-therapy-treat-patients-type-1-diabetes">FDA Lantidra, 2023</a></td>
+<td>Two single-arm studies, 30 adults. Twenty-one achieved at least one year without insulin, including ten beyond five years.</td>
+<td>Up to three infusions. Most experienced serious procedure or immune-drug reactions. Narrow US type 1 indication.</td>
+</tr>
+<tr class="even">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/40544428/">Zimislecel, 2025</a> · <a href="https://clinicaltrials.gov/study/NCT04786262">registry</a></td>
+<td>At day 365, 10/12 full-dose participants were insulin independent. All 12 met the severe-event and HbA1c composite.</td>
+<td>Interim, nonprespecified analyses under immunosuppression. Among 14 recipients three had serious neutropenia and two died, one from cryptococcal meningitis. Timing alone does not establish attribution.</td>
+</tr>
+</tbody>
+</table>
+<p>For 10/12 the descriptive Wilson 95% interval is 55–95%. It ignores selection, center effects and short follow-up. An outcome measured at day 365 cannot be compared directly with ever maintaining a year of independence.</p>
+<h2 id="human-device-precedents">Human device precedents</h2>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Scharp+encapsulated+human+islets+1994">Scharp, 1994</a> is an early human encapsulation lead. Broad priority for the first bioartificial pancreas is untenable.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/19549731/">Tuch, 2009</a> reported four microcapsule recipients. Early secretion generally faded. One retained detectable C-peptide without metabolic benefit after repeated infusions. Retrieved capsules showed fibrosis and necrotic islets. Recovery samples may be biased.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/24167261/">Ludwig, 2013</a> demonstrated graft function over months with oxygen support in one person. A chamber can work without establishing therapeutic capacity or acceptable maintenance.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29288549/">βAir, 2018</a> and closed <a href="https://clinicaltrials.gov/study/NCT02239354">VC-01</a> illustrate the gap between surviving tissue and adequate function. See the trial-level analysis in the engineering findings.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34861146/">Ramzy</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/35028608/">Shapiro</a> reported pancreatic endoderm implants in 2021. Direct vascularization can support glucose-responsive secretion with immune drugs. <a href="https://pubmed.ncbi.nlm.nih.gov/38012450/">Keymeulen</a> reported a subset with improved measures. Check overlap within PEC-Direct before adding denominators.</li>
+</ul>
+<h2 id="alternative-cells-and-immune-protection">Alternative cells and immune protection</h2>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/39326417/">Wang et al., 2024</a> reported one type 1 recipient of autologous reprogrammed-cell-derived islets who achieved insulin independence. Prior liver transplantation and ongoing immune therapy limit inference about recurrent autoimmunity. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11058776/">Wu et al., 2024</a> described a type 2 kidney transplant recipient. See the type 2 brief for the critique.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/40757665/">Carlsson et al., 2025</a> observed glucose-responsive secretion at 12 weeks in one type 1 recipient of modified donor islets without systemic immune drugs. It tested survival at limited mass. The <a href="https://pubmed.ncbi.nlm.nih.gov/42430558/">2026 follow-up</a> was indexed without an abstract. No duration or efficacy estimate is inferred from its title. Porcine approaches such as <a href="https://clinicaltrials.gov/study/NCT06575426">OPF-310</a> need separate evaluation for infection surveillance, immune reactions, animal welfare and long-term public health obligations.</p>
+<h2 id="engineering-literature-to-compare">Engineering literature to compare</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Lead</th>
+<th>Contribution</th>
+<th>Question before extrapolation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://doi.org/10.1016/j.cell.2014.09.040">Pagliuca</a> and <a href="https://doi.org/10.1038/nbt.3033">Rezania</a>, 2014</td>
+<td>Stem-cell-derived insulin-producing cells</td>
+<td>How mature, reproducible and pure is the functional tissue?</td>
+</tr>
+<tr class="even">
+<td><a href="https://doi.org/10.1038/nmat4290">Veiseh, 2015</a></td>
+<td>Size and shape affect foreign-body response</td>
+<td>Does a geometry that reduces fibrosis increase diffusion distance?</td>
+</tr>
+<tr class="odd">
+<td><a href="https://doi.org/10.1038/nm.4030">Vegas, 2016</a></td>
+<td>Encapsulated human-derived cells in diabetic mice</td>
+<td>How do scale and autoimmune history change the result?</td>
+</tr>
+<tr class="even">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Bochenek+alginate+nonhuman+primates+islets+2018">Bochenek, 2018</a></td>
+<td>Nonhuman primate survival lead</td>
+<td>Is the endpoint recovered tissue or sustained control of diabetes?</td>
+</tr>
+<tr class="odd">
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/?term=An+retrievable+fiber+islet+encapsulation+2018">An, TRAFFIC</a></td>
+<td>Retrievable fiber design lead</td>
+<td>Can investigators account for every fragment after retrieval?</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/31618560/">Brown et al., 2019</a> randomized 168 people with type 1 diabetes and found an 11-point improvement in time in range with closed-loop delivery vs sensor-augmented pump over six months. That comparison shows why a modern control arm matters. The type 2 trial evidence is in the separate brief.</p>
+<p>One program demonstrates supply, a second partial immune protection, a third recovery. Combining their best results assumes the interfaces have no biological cost. The key missing measurement is longitudinal, paired evidence of transfer, viable mass, host response and clinical benefit in the same device generation.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="family"><h1 id="reading-claims-about-diabetes-technology">Reading claims about diabetes technology</h1>
+<p>A bioartificial pancreas integrates living insulin-producing cells with an engineered structure. An automated insulin delivery system uses a glucose sensor, algorithm and pump with externally supplied insulin. A transplant can deliver cells without an enclosing device. These three approaches have different risks and evidence.</p>
+<p>Type 1 involves autoimmune loss of insulin-producing cells. Type 2 combines variable secretion and resistance. Pancreatic surgery or pancreatitis can affect other hormones and digestion too. Neither insulin use nor one C-peptide result establishes which research applies. Interpretation depends on simultaneous glucose, kidney function and clinical context.</p>
+<p>A study reporting insulin independence may still involve oral medication, immune therapy or repeated procedures. Check the denominator, treatment burden, complications, withdrawals, follow-up duration and what happens if the graft fails. Remission can relapse. Registration is a record of a study, not proof of efficacy. Avoid pay-for-cure claims. Experimental implantation requires a regulated program with independent oversight. This notebook supplies no personal treatment or dosing instructions.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="search"><h1 id="review-scope-and-reproducibility">Review scope and reproducibility</h1>
+<p>The 24 December 2026 notebook was reconstructed on 25 December. The previous workspace, two unpushed commits (0dfa173, dad7cd0) and original binary artifacts were unavailable. The report is a reconstruction from retained notes, API searches and calculations. It does not preserve the old Git history. No patient files are included.</p>
+<p>The 22 targeted Europe PMC and ClinicalTrials.gov searches include known-ID lookups, citation tracing from the Shanghai report and comparator studies. Both runs yielded 240 literature hits (220 distinct records) and 91 registry hits (75 distinct trials). Equal totals cannot prove identical membership. See queries.csv for exact UTC retrieval times and URLs and index.csv for titles, source IDs and query memberships. Results may change. Date filters on selected searches preserve the original review window.</p>
+<p>Deduplication uses source plus ID for papers and NCT number for trials. Multiple papers may describe the same cohort. Hits include commentary, preprints, irrelevant records and trials mentioning populations only to exclude them. Retrieval is distinct from full-text review. The original review prioritized the full Wu report, Scholz critique, selected ADA and Tian sections, FDA notice, clinical abstracts and registry results. Other linked papers include background leads. A subscription-only follow-up was identified from metadata.</p>
+<p>This is a targeted single-reviewer synthesis. No exhaustive global search, independent double screening, pooled estimate, patent clearance or formal bias assessment was completed. Portability of trial status, care access, eligibility and approvals is limited.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>From the project root, use Python 3.10+ and a fresh snapshot folder. Interrupted runs can resume. The catalog rejects incomplete counts and duplicate identifiers within a query.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/review.py ../snapshot</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/catalog.py ../snapshot ../index</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/model.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tools <span class="at">-v</span></span></code></pre></div>
+<p>The following optional steps require the Python packages in requirements.txt. Reports also require Pandoc 3 and the system libraries for WeasyPrint. The glucose reader verifies the source SHA-256 before parsing. Raw data and responses stay outside the checkout.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/cgm.py <span class="op">&gt;</span> ../check.csv</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span> research/delay.csv ../check.csv</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/report.py ../reader</span></code></pre></div>
+<h2 id="systematic-extension">Systematic extension</h2>
+<p>Search MEDLINE, Embase, CENTRAL, WHO ICTRP, Chinese registries, CTIS and regulators from inception. Include adverse and discontinuation terms, electronic alternatives, economics and patient preferences in separate queries. Document languages, translations, corrections, missing text and forward/backward citation searches.</p>
+<p>Pair independent reviewers. Log inclusion decisions and exclusion reasons. Group by cohort, device generation, baseline risk, diabetes type, prior organ graft, site, cell source and immune regimen. Extract baseline secretion and resistance, medications, weight, comparator, funding, prespecified outcome, follow-up, denominator, deaths, missing data and all repeat procedures. Match protocols to outcomes. Evaluate randomized evidence with RoB 2, observational comparisons with ROBINS-I, case reports with JBI tools and certainty by outcome. Avoid pooling incompatible interventions or endpoint definitions.</p>
+<a href="#top">↑ Contents</a></section>
+<section id="index"><h1>Search the index</h1><p>Includes background and unrelated hits. Retrieval does not imply endorsement or full-text review.</p><div id="filters"><input type="search" id="q" placeholder="Title, trial, DOI, keyword" aria-label="Search records"> <select id="db" aria-label="Database"><option value="">Both databases</option><option>Europe PMC</option><option>ClinicalTrials.gov</option></select><div id="count" aria-live="polite"></div></div>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-01-01 · Carbohydrate Polymers.</small><a href="https://europepmc.org/article/AGR/IND609236689">Carboxymethyl chitosan/oxidized carboxymethyl starch Schiff base hydrogels containing fasudil for islet encapsulation and transplantation</a><small>AGR/IND609236689 &nbsp;  &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2000-07-01 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/10911004">Islet transplantation in seven patients with type 1 diabetes mellitus using a glucocorticoid-free immunosuppressive regimen.</a><small>MED/10911004 &nbsp; 10.1056/nejm200007273430401 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2000-09-01 · Diabetes</small><a href="https://europepmc.org/article/MED/10969846">Nonsense mutation of islet-1 gene (Q310X) found in a type 2 diabetic patient with a strong family history.</a><small>MED/10969846 &nbsp; 10.2337/diabetes.49.9.1597 &nbsp; case</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1979-12-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/119340">Long survival of pancreatic islets transplanted without immunosuppression across weak histocompatibility barriers.</a><small>MED/119340 &nbsp;  &nbsp; gene</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2004-04-16 · Diabetologia</small><a href="https://europepmc.org/article/MED/15088085">Openers of ATP-dependent K+-channels protect against a signal-transduction-linked and not freely reversible defect of insulin secretion in a rat islet transplantation model of Type 2 diabetes.</a><small>MED/15088085 &nbsp; 10.1007/s00125-004-1386-7 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1992-04-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/1566464">Reversal of type II diabetes in Zucker rats by xenogeneic pancreas islet transplant.</a><small>MED/1566464 &nbsp;  &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2005-07-01 · Diabetes</small><a href="https://europepmc.org/article/MED/15983207">Five-year follow-up after clinical islet transplantation.</a><small>MED/15983207 &nbsp; 10.2337/diabetes.54.7.2060 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2009-06-23 · Diabetes care</small><a href="https://europepmc.org/article/MED/19549731">Safety and viability of microencapsulated human islets transplanted into diabetic humans.</a><small>MED/19549731 &nbsp; 10.2337/dc09-0744 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2009-07-01 · Transplantation</small><a href="https://europepmc.org/article/MED/19584681">Type 2 diabetes mellitus phenotype and graft survival after islet transplantation.</a><small>MED/19584681 &nbsp; 10.1097/tp.0b013e3181aa7cc2 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2009-08-31 · Proceedings of the National Academy of Sciences of the United States of America</small><a href="https://europepmc.org/article/MED/19720998">Generation of pluripotent stem cells from patients with type 1 diabetes.</a><small>MED/19720998 &nbsp; 10.1073/pnas.0906894106 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2010-09-01 · American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons</small><a href="https://europepmc.org/article/MED/20645943">Beneficial effects of desferrioxamine on encapsulated human islets--in vitro and in vivo study.</a><small>MED/20645943 &nbsp; 10.1111/j.1600-6143.2010.03209.x &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2010-05-10 · The review of diabetic studies : RDS</small><a href="https://europepmc.org/article/MED/20703439">The humanized NOD/SCID mouse as a preclinical model to study the fate of encapsulated human islets.</a><small>MED/20703439 &nbsp; 10.1900/rds.2010.7.62 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2010-10-28 · Hormone and metabolic research = Hormon- und Stoffwechselforschung = Hormones et metabolisme</small><a href="https://europepmc.org/article/MED/21031332">A novel device for islet transplantation providing immune protection and oxygen supply.</a><small>MED/21031332 &nbsp; 10.1055/s-0030-1267916 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2010-11-01 · Transplantation</small><a href="https://europepmc.org/article/MED/21037461">Type 2 diabetes mellitus: metabolic surgery and gastric submucosal islet transplantation, is there a connection?</a><small>MED/21037461 &nbsp; 10.1097/tp.0b013e3181f63025 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2011-11-01 · Diabetes/metabolism research and reviews</small><a href="https://europepmc.org/article/MED/22069287">Encapsulated pancreatic progenitors derived from human embryonic stem cells as a therapy for insulin-dependent diabetes.</a><small>MED/22069287 &nbsp; 10.1002/dmrr.1274 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2012-03-05 · Proceedings of the National Academy of Sciences of the United States of America</small><a href="https://europepmc.org/article/MED/22393012">Improvement of islet function in a bioartificial pancreas by enhanced oxygen supply and growth hormone releasing hormone agonist.</a><small>MED/22393012 &nbsp; 10.1073/pnas.1201868109 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2012-10-03 · Cell transplantation</small><a href="https://europepmc.org/article/MED/23043896">Enhanced oxygen supply improves islet viability in a new bioartificial pancreas.</a><small>MED/23043896 &nbsp; 10.3727/096368912x657341 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2012-12-23 · Diabetologia</small><a href="https://europepmc.org/article/MED/23262664">The glucagon-like peptide-1 receptor agonist exenatide restores impaired pro-islet amyloid polypeptide processing in cultured human islets: implications in type 2 diabetes and islet transplantation.</a><small>MED/23262664 &nbsp; 10.1007/s00125-012-2802-z &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2013-03-21 · Biochemical and biophysical research communications</small><a href="https://europepmc.org/article/MED/23523788">Effects of surface camouflaged islet transplantation on pathophysiological progression in a db/db type 2 diabetic mouse model.</a><small>MED/23523788 &nbsp; 10.1016/j.bbrc.2013.03.015 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2013-04-26 · Diabetologia</small><a href="https://europepmc.org/article/MED/23620058">Sustained function of alginate-encapsulated human islet cell implants in the peritoneal cavity of mice leading to a pilot study in a type 1 diabetic patient.</a><small>MED/23620058 &nbsp; 10.1007/s00125-013-2906-0 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2013-10-28 · Proceedings of the National Academy of Sciences of the United States of America</small><a href="https://europepmc.org/article/MED/24167261">Transplantation of human islets without immunosuppression.</a><small>MED/24167261 &nbsp; 10.1073/pnas.1317561110 &nbsp; classic</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1989-01-01 · Zeitschrift fur experimentelle Chirurgie, Transplantation, und kunstliche Organe : Organ der Sektion Experimentelle Chirurgie der Gesellschaft fur Chirurgie der DDR</small><a href="https://europepmc.org/article/MED/2503951">[Islet transplantation in type II diabetes mellitus--model of the spontaneous diabetic Cohen rat].</a><small>MED/2503951 &nbsp;  &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2014-09-11 · Nature biotechnology</small><a href="https://europepmc.org/article/MED/25211370">Reversal of diabetes with insulin-producing cells derived in vitro from human pluripotent stem cells.</a><small>MED/25211370 &nbsp; 10.1038/nbt.3033 &nbsp; classic</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2014-10-01 · Cell</small><a href="https://europepmc.org/article/MED/25303535">Generation of functional human pancreatic β cells in vitro.</a><small>MED/25303535 &nbsp; 10.1016/j.cell.2014.09.040 &nbsp; classic</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2015-05-18 · Nature materials</small><a href="https://europepmc.org/article/MED/25985456">Size- and shape-dependent foreign body immune response to materials implanted in rodents and non-human primates.</a><small>MED/25985456 &nbsp; 10.1038/nmat4290 &nbsp; classic</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2015-05-22 · Nutrition research (New York, N.Y.)</small><a href="https://europepmc.org/article/MED/26066567">Human embryonic stem cell-derived pancreatic endoderm alleviates diabetic pathology and improves reproductive outcome in C57BL/KsJ-Lep(db/+) gestational diabetes mellitus mice.</a><small>MED/26066567 &nbsp; 10.1016/j.nutres.2015.05.009 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2016-01-25 · Nature medicine</small><a href="https://europepmc.org/article/MED/26808346">Long-term glycemic control using polymer-encapsulated human stem cell-derived beta cells in immune-competent mice.</a><small>MED/26808346 &nbsp; 10.1038/nm.4030 &nbsp; classic</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2013-05-14 · Cell medicine</small><a href="https://europepmc.org/article/MED/26858865">ER Stress and β-Cell Pathogenesis of Type 1 and Type 2 Diabetes and Islet Transplantation.</a><small>MED/26858865 &nbsp; 10.3727/215517913x666512 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2016-02-16 · BMC family practice</small><a href="https://europepmc.org/article/MED/26879684">The Diabetes Remission Clinical Trial (DiRECT): protocol for a cluster randomised trial.</a><small>MED/26879684 &nbsp; 10.1186/s12875-016-0406-2 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2016-04-19 · Journal of pharmacological sciences</small><a href="https://europepmc.org/article/MED/27156928">Naringenin enhances the efficacy of human embryonic stem cell-derived pancreatic endoderm in treating gestational diabetes mellitus mice.</a><small>MED/27156928 &nbsp; 10.1016/j.jphs.2016.04.014 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2016-04-18 · Diabetes care</small><a href="https://europepmc.org/article/MED/27208344">Phase 3 Trial of Transplantation of Human Islets in Type 1 Diabetes Complicated by Severe Hypoglycemia.</a><small>MED/27208344 &nbsp; 10.2337/dc15-1988 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2017-02-27 · Diabetes, obesity &amp; metabolism</small><a href="https://europepmc.org/article/MED/28058779">Dual role of interleukin-1β in islet amyloid formation and its β-cell toxicity: Implications for type 2 diabetes and islet transplantation.</a><small>MED/28058779 &nbsp; 10.1111/dom.12873 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2017-06-01 · Stem cell reports</small><a href="https://europepmc.org/article/MED/28591651">Transplantation of Human Pancreatic Endoderm Cells Reverses Diabetes Post Transplantation in a Prevascularized Subcutaneous Site.</a><small>MED/28591651 &nbsp; 10.1016/j.stemcr.2017.05.004 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2017-06-12 · The review of diabetic studies : RDS</small><a href="https://europepmc.org/article/MED/28632821">Encapsulated Islet Transplantation: Where Do We Stand?</a><small>MED/28632821 &nbsp; 10.1900/rds.2017.14.51 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2017-08-30 · Scientific reports</small><a href="https://europepmc.org/article/MED/28855611">Co-encapsulation and co-transplantation of mesenchymal stem cells reduces pericapsular fibrosis and improves encapsulated islet survival and function when allografted.</a><small>MED/28855611 &nbsp; 10.1038/s41598-017-10359-1 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2017-11-30 · Diabetologia</small><a href="https://europepmc.org/article/MED/29188339">Clinical and metabolic features of the randomised controlled Diabetes Remission Clinical Trial (DiRECT) cohort.</a><small>MED/29188339 &nbsp; 10.1007/s00125-017-4503-0 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2017-12-05 · Lancet (London, England)</small><a href="https://europepmc.org/article/MED/29221645">Primary care-led weight management for remission of type 2 diabetes (DiRECT): an open-label, cluster-randomised trial.</a><small>MED/29221645 &nbsp; 10.1016/s0140-6736(17)33102-1 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-02-02 · American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons</small><a href="https://europepmc.org/article/MED/29288549">Transplantation of macroencapsulated human islets within the bioartificial pancreas βAir to patients with type 1 diabetes mellitus.</a><small>MED/29288549 &nbsp; 10.1111/ajt.14642 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-08-01 · Transplantation</small><a href="https://europepmc.org/article/MED/29677076">Gearing Up for Stem Cell-derived Beta Cells-Are We Ready?</a><small>MED/29677076 &nbsp; 10.1097/tp.0000000000002214 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-04-25 · Scientific reports</small><a href="https://europepmc.org/article/MED/29695723">Long-term viability and function of transplanted islets macroencapsulated at high density are achieved by enhanced oxygen supply.</a><small>MED/29695723 &nbsp; 10.1038/s41598-018-23862-w &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-05-15 · The lancet. Diabetes &amp; endocrinology</small><a href="https://europepmc.org/article/MED/29776895">Islet transplantation versus insulin therapy in patients with type 1 diabetes with severe hypoglycaemia or poorly controlled glycaemia after kidney transplantation (TRIMECO): a multicentre, randomised controlled trial.</a><small>MED/29776895 &nbsp; 10.1016/s2213-8587(18)30078-0 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-08-01 · Transplantation</small><a href="https://europepmc.org/article/MED/29781950">Report of the Key Opinion Leaders Meeting on Stem Cell-derived Beta Cells.</a><small>MED/29781950 &nbsp; 10.1097/tp.0000000000002217 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-08-07 · ACS nano</small><a href="https://europepmc.org/article/MED/30052036">Human Mesenchymal Stem Cell Derived Exosomes Alleviate Type 2 Diabetes Mellitus by Reversing Peripheral Insulin Resistance and Relieving β-Cell Destruction.</a><small>MED/30052036 &nbsp; 10.1021/acsnano.7b07643 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2018-12-20 · The lancet. Diabetes &amp; endocrinology</small><a href="https://europepmc.org/article/MED/30581081">Within-trial cost and 1-year cost-effectiveness of the DiRECT/Counterweight-Plus weight-management programme to achieve remission of type 2 diabetes.</a><small>MED/30581081 &nbsp; 10.1016/s2213-8587(18)30346-2 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2019-03-06 · The lancet. Diabetes &amp; endocrinology</small><a href="https://europepmc.org/article/MED/30852132">Durability of a primary care-led weight-management intervention for remission of type 2 diabetes: 2-year results of the DiRECT open-label, cluster-randomised trial.</a><small>MED/30852132 &nbsp; 10.1016/s2213-8587(19)30068-3 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2019-08-01 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/31026353">Type 2 diabetes remission: economic evaluation of the DiRECT/Counterweight-Plus weight management programme within a primary care randomized controlled trial.</a><small>MED/31026353 &nbsp; 10.1111/dme.13981 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2019-06-08 · Diabetes care</small><a href="https://europepmc.org/article/MED/31177185">Clinical Targets for Continuous Glucose Monitoring Data Interpretation: Recommendations From the International Consensus on Time in Range.</a><small>MED/31177185 &nbsp; 10.2337/dci19-0028 &nbsp; classic</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2019-10-11 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/31483884">The DiRECT principles: giving Type 2 diabetes remission programmes the best chance of success.</a><small>MED/31483884 &nbsp; 10.1111/dme.14126 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2019-10-16 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/31618560">Six-Month Randomized, Multicenter Trial of Closed-Loop Control in Type 1 Diabetes.</a><small>MED/31618560 &nbsp; 10.1056/nejmoa1907863 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-04-03 · Journal of molecular and cellular cardiology</small><a href="https://europepmc.org/article/MED/32251671">Human induced pluripotent stem cell-derived cardiomyocytes reveal abnormal TGFβ signaling in type 2 diabetes mellitus.</a><small>MED/32251671 &nbsp; 10.1016/j.yjmcc.2020.03.016 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-01-01 · Cell transplantation</small><a href="https://europepmc.org/article/MED/32264703">Islet Transplantation to the Anterior Chamber of the Eye-A Future Treatment Option for Insulin-Deficient Type-2 Diabetics? A Case Report from a Nonhuman Type-2 Diabetic Primate.</a><small>MED/32264703 &nbsp; 10.1177/0963689720913256 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-08-10 · Diabetologia</small><a href="https://europepmc.org/article/MED/32776237">Type 2 diabetes remission: 2 year within-trial and lifetime-horizon cost-effectiveness of the Diabetes Remission Clinical Trial (DiRECT)/Counterweight-Plus weight management programme.</a><small>MED/32776237 &nbsp; 10.1007/s00125-020-05224-2 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-09-27 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/32870520">Predictors of type 2 diabetes remission in the Diabetes Remission Clinical Trial (DiRECT).</a><small>MED/32870520 &nbsp; 10.1111/dme.14395 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-10-05 · The lancet. Diabetes &amp; endocrinology</small><a href="https://europepmc.org/article/MED/33031736">2-year remission of type 2 diabetes and pancreas morphology: a post-hoc analysis of the DiRECT open-label, cluster-randomised trial.</a><small>MED/33031736 &nbsp; 10.1016/s2213-8587(20)30303-x &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-11-28 · Tissue engineering. Part A</small><a href="https://europepmc.org/article/MED/33081600">Prevascularized Retrievable Hybrid Implant to Enhance Function of Subcutaneous Encapsulated Islets.</a><small>MED/33081600 &nbsp; 10.1089/ten.tea.2020.0179 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2020-12-23 · Diabetes, obesity &amp; metabolism</small><a href="https://europepmc.org/article/MED/33289256">Weight loss-induced increase in fasting ghrelin concentration is a predictor of weight regain: Evidence from the Diabetes Remission Clinical Trial (DiRECT).</a><small>MED/33289256 &nbsp; 10.1111/dom.14274 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-01-06 · Journal of human nutrition and dietetics : the official journal of the British Dietetic Association</small><a href="https://europepmc.org/article/MED/33406285">Brief formula low-energy-diet for relapse management during weight loss maintenance in the Diabetes Remission Clinical Trial (DiRECT).</a><small>MED/33406285 &nbsp; 10.1111/jhn.12839 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-01-30 · Cells</small><a href="https://europepmc.org/article/MED/33573247">Inducible Pluripotent Stem Cells as a Potential Cure for Diabetes.</a><small>MED/33573247 &nbsp; 10.3390/cells10020278 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-05-31 · Diabetologia</small><a href="https://europepmc.org/article/MED/34056684">Antihypertensive medication needs and blood pressure control with weight loss in the Diabetes Remission Clinical Trial (DiRECT).</a><small>MED/34056684 &nbsp; 10.1007/s00125-021-05471-x &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-06-01 · JAMA</small><a href="https://europepmc.org/article/MED/34077499">Effect of Continuous Glucose Monitoring on Glycemic Control in Patients With Type 2 Diabetes Treated With Basal Insulin: A Randomized Clinical Trial.</a><small>MED/34077499 &nbsp; 10.1001/jama.2021.7444 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-10-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/34462270">Consensus Report: Definition and Interpretation of Remission in Type 2 Diabetes.</a><small>MED/34462270 &nbsp; 10.2337/dci21-0034 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-09-18 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/34519099">Participant experiences in the Diabetes REmission Clinical Trial (DiRECT).</a><small>MED/34519099 &nbsp; 10.1111/dme.14689 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-12-15 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/34837259">Delivering the Diabetes Remission Clinical Trial (DiRECT) in primary care: Experiences of healthcare professionals.</a><small>MED/34837259 &nbsp; 10.1111/dme.14752 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-12-01 · Cell stem cell</small><a href="https://europepmc.org/article/MED/34861146">Implanted pluripotent stem-cell-derived pancreatic endoderm cells secrete glucose-responsive C-peptide in patients with type 1 diabetes.</a><small>MED/34861146 &nbsp; 10.1016/j.stem.2021.10.003 &nbsp; landmarks main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-12-02 · Cell reports. Medicine</small><a href="https://europepmc.org/article/MED/35028608">Insulin expression and C-peptide in type 1 diabetes subjects implanted with stem cell-derived pancreatic endoderm cells in an encapsulation device.</a><small>MED/35028608 &nbsp; 10.1016/j.xcrm.2021.100466 &nbsp; benchmarks main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-02-03 · Nature medicine</small><a href="https://europepmc.org/article/MED/35115708">Human pluripotent stem-cell-derived islets ameliorate diabetes in non-human primates.</a><small>MED/35115708 &nbsp; 10.1038/s41591-021-01645-7 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-03-18 · Scientific reports</small><a href="https://europepmc.org/article/MED/35304495">Optimization of an O2-balanced bioartificial pancreas for type 1 diabetes using statistical design of experiment.</a><small>MED/35304495 &nbsp; 10.1038/s41598-022-07887-w &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-04-14 · Frontiers in immunology</small><a href="https://europepmc.org/article/MED/35493496">Islet Encapsulation: New Developments for the Treatment of Type 1 Diabetes.</a><small>MED/35493496 &nbsp; 10.3389/fimmu.2022.869984 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-04-19 · Frontiers in bioengineering and biotechnology</small><a href="https://europepmc.org/article/MED/35519615">Engineering Vascularized Islet Macroencapsulation Devices: An in vitro Platform to Study Oxygen Transport in Perfused Immobilized Pancreatic Beta Cell Cultures.</a><small>MED/35519615 &nbsp; 10.3389/fbioe.2022.884071 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-05-04 · International journal of molecular sciences</small><a href="https://europepmc.org/article/MED/35563490">Stem Cell-Derived Islets for Type 2 Diabetes.</a><small>MED/35563490 &nbsp; 10.3390/ijms23095099 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-05-12 · Pharmaceuticals (Basel, Switzerland)</small><a href="https://europepmc.org/article/MED/35631421">Biodistribution of Intra-Arterial and Intravenous Delivery of Human Umbilical Cord Mesenchymal Stem Cell-Derived Extracellular Vesicles in a Rat Model to Guide Delivery Strategies for Diabetes Therapies.</a><small>MED/35631421 &nbsp; 10.3390/ph15050595 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-05-31 · Stem cell reviews and reports</small><a href="https://europepmc.org/article/MED/35639237">Optimizing Generation of Stem Cell-Derived Islet Cells.</a><small>MED/35639237 &nbsp; 10.1007/s12015-022-10391-3 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-05-25 · Materials (Basel, Switzerland)</small><a href="https://europepmc.org/article/MED/35683081">Macroencapsulation of Paraffin in a Polymer-Gypsum Composite Using Granulation Technique.</a><small>MED/35683081 &nbsp; 10.3390/ma15113783 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-06-02 · Frontiers in endocrinology</small><a href="https://europepmc.org/article/MED/35721753">Total Diet Replacement Within an Integrated Intensive Lifestyle Intervention for Remission of Type 2 Diabetes: Lessons From DiRECT.</a><small>MED/35721753 &nbsp; 10.3389/fendo.2022.888557 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-07-04 · Acta histochemica</small><a href="https://europepmc.org/article/MED/35797733">Fabrication of bioartificial pancreas using decellularized rat testicular tissue.</a><small>MED/35797733 &nbsp; 10.1016/j.acthis.2022.151928 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-07-08 · Annals of biomedical engineering</small><a href="https://europepmc.org/article/MED/35804253">Perspectives and Challenges on the Potential Use of Exosomes in Bioartificial Pancreas Engineering.</a><small>MED/35804253 &nbsp; 10.1007/s10439-022-03004-0 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-08-01 · Cell reports</small><a href="https://europepmc.org/article/MED/36001981">Characterization of stem-cell-derived islets during differentiation and after implantation.</a><small>MED/36001981 &nbsp; 10.1016/j.celrep.2022.111238 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-03-01 · Endocrine reviews</small><a href="https://europepmc.org/article/MED/36111962">A Century-long Journey From the Discovery of Insulin to the Implantation of Stem Cell-derived Islets.</a><small>MED/36111962 &nbsp; 10.1210/endrev/bnac021 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-10-04 · Presse medicale (Paris, France : 1983)</small><a href="https://europepmc.org/article/MED/36202182">From islet of Langerhans transplantation to the bioartificial pancreas.</a><small>MED/36202182 &nbsp; 10.1016/j.lpm.2022.104139 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-03-31 · Transplantation</small><a href="https://europepmc.org/article/MED/36228319">Evaluating the Potential for ABO-incompatible Islet Transplantation: Expression of ABH Antigens on Human Pancreata, Isolated Islets, and Embryonic Stem Cell-derived Islets.</a><small>MED/36228319 &nbsp; 10.1097/tp.0000000000004347 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-10-13 · Nature communications</small><a href="https://europepmc.org/article/MED/36229614">A predictive computational platform for optimizing the design of bioartificial pancreas devices.</a><small>MED/36229614 &nbsp; 10.1038/s41467-022-33760-5 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-01-01 · Stem cell reviews and reports</small><a href="https://europepmc.org/article/MED/36272021">Correction: Optimizing Generation of Stem Cell-Derived Islet Cells.</a><small>MED/36272021 &nbsp; 10.1007/s12015-022-10458-1 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-10-17 · Pharmaceutics</small><a href="https://europepmc.org/article/MED/36297643">Mesenchymal Stem Cell-Derived Extracellular Vesicles: A Potential Therapy for Diabetes Mellitus and Diabetic Complications.</a><small>MED/36297643 &nbsp; 10.3390/pharmaceutics14102208 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-10-28 · Progress in biomaterials</small><a href="https://europepmc.org/article/MED/36306112">3D-printed polyurethane immunoisolation bags with controlled pore architecture for macroencapsulation of islet clusters encapsulated in alginate gel.</a><small>MED/36306112 &nbsp; 10.1007/s40204-022-00208-4 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-11-29 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/36398460">Physical activity, inactivity and sleep during the Diabetes Remission Clinical Trial (DiRECT).</a><small>MED/36398460 &nbsp; 10.1111/dme.15010 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-01-09 · Nature metabolism</small><a href="https://europepmc.org/article/MED/36624157">Implantation underneath the abdominal anterior rectus sheath enables effective and functional engraftment of stem-cell-derived islets.</a><small>MED/36624157 &nbsp; 10.1038/s42255-022-00713-7 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-01-30 · American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons</small><a href="https://europepmc.org/article/MED/36731781">Localized cytotoxic T cell-associated antigen 4 and antioxidant islet encapsulation alters macrophage signaling and induces regulatory and anergic T cells to enhance allograft survival.</a><small>MED/36731781 &nbsp; 10.1016/j.ajt.2023.01.007 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-12-21 · Cell reports methods</small><a href="https://europepmc.org/article/MED/36814843">A porcine islet-encapsulation device that enables long-term discordant xenotransplantation in immunocompetent diabetic mice.</a><small>MED/36814843 &nbsp; 10.1016/j.crmeth.2022.100370 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-02-25 · Human cell</small><a href="https://europepmc.org/article/MED/36841925">Human umbilical cord mesenchymal stem cell-derived TGFBI attenuates streptozotocin-induced type 1 diabetes mellitus by inhibiting T-cell proliferation.</a><small>MED/36841925 &nbsp; 10.1007/s13577-023-00868-9 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-03-13 · Annals of biomedical engineering</small><a href="https://europepmc.org/article/MED/36913086">Challenges and Perspectives for Future Considerations in the Bioengineering of a Bioartificial Pancreas.</a><small>MED/36913086 &nbsp; 10.1007/s10439-023-03180-7 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-12-14 · Bioengineering &amp; translational medicine</small><a href="https://europepmc.org/article/MED/36925691">Characterization of human islet function in a convection-driven intravascular bioartificial pancreas.</a><small>MED/36925691 &nbsp; 10.1002/btm2.10444 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-10-01 · The Journal of clinical endocrinology and metabolism</small><a href="https://europepmc.org/article/MED/37170783">Stem Cell-Derived Islet Transplantation in Patients With Type 2 Diabetes: Can Diabetes Subtypes Guide Implementation?</a><small>MED/37170783 &nbsp; 10.1210/clinem/dgad257 &nbsp; type2 main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-04-20 · Bioactive materials</small><a href="https://europepmc.org/article/MED/37180642">A novel bioartificial pancreas fabricated via islets microencapsulation in anti-adhesive core-shell microgels and macroencapsulation in a hydrogel scaffold prevascularized in vivo.</a><small>MED/37180642 &nbsp; 10.1016/j.bioactmat.2023.04.011 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-05-16 · Tissue &amp; cell</small><a href="https://europepmc.org/article/MED/37235912">Investigation of the effect of pancreatic decellularized matrix on encapsulated Islets of Langerhans with mesenchymal stem cells.</a><small>MED/37235912 &nbsp; 10.1016/j.tice.2023.102110 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-07-13 · iScience</small><a href="https://europepmc.org/article/MED/37539029">Engineering a versatile and retrievable cell macroencapsulation device for the delivery of therapeutic proteins.</a><small>MED/37539029 &nbsp; 10.1016/j.isci.2023.107372 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-01-01 · The Journal of clinical endocrinology and metabolism</small><a href="https://europepmc.org/article/MED/37671625">Thyroid Hormone Levels Correlate With the Maturation of Implanted Pancreatic Endoderm Cells in Patients With Type 1 Diabetes.</a><small>MED/37671625 &nbsp; 10.1210/clinem/dgad499 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-10-02 · Macromolecular rapid communications</small><a href="https://europepmc.org/article/MED/37673078">A Bioartificial Pancreas with &quot;Immune Stealth&quot; and Continuous Oxygen Supply for Islet Transplantation.</a><small>MED/37673078 &nbsp; 10.1002/marc.202300383 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-06-23 · Progress in molecular biology and translational science</small><a href="https://europepmc.org/article/MED/37678980">Pluripotent stem cells as a therapy for type 1 diabetes.</a><small>MED/37678980 &nbsp; 10.1016/bs.pmbts.2023.03.001 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-11-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/37756566">Prediction of Cardiometabolic Health Through Changes in Plasma Proteins With Intentional Weight Loss in the DiRECT and DIADEM-I Randomized Clinical Trials of Type 2 Diabetes Remission.</a><small>MED/37756566 &nbsp; 10.2337/dc23-0602 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-09-30 · Scientific reports</small><a href="https://europepmc.org/article/MED/37777562">Estimating residual undifferentiated cells in human chemically induced pluripotent stem cell derived islets using lncRNA as biomarkers.</a><small>MED/37777562 &nbsp; 10.1038/s41598-023-43798-0 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-09-18 · Transplant international : official journal of the European Society for Organ Transplantation</small><a href="https://europepmc.org/article/MED/37789914">Clinical Translation of Bio-Artificial Pancreas Therapies: Ethical, Legal and Psychosocial Interdisciplinary Considerations and Key Recommendations.</a><small>MED/37789914 &nbsp; 10.3389/ti.2023.11705 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-10-25 · Diabetologia</small><a href="https://europepmc.org/article/MED/37878066">The metabolomic signature of weight loss and remission in the Diabetes Remission Clinical Trial (DiRECT).</a><small>MED/37878066 &nbsp; 10.1007/s00125-023-06019-x &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-11-01 · Revista Argentina de microbiologia</small><a href="https://europepmc.org/article/MED/37923699">Macroencapsulation of Limosilactobacillus reuteri DSPV002C as nutritional supplement for piglets: Storage stability and survival in gastrointestinal conditions.</a><small>MED/37923699 &nbsp; 10.1016/j.ram.2023.07.005 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-11-27 · Nature biotechnology</small><a href="https://europepmc.org/article/MED/38012450">Encapsulated stem cell-derived β cells exert glucose control in patients with type 1 diabetes.</a><small>MED/38012450 &nbsp; 10.1038/s41587-023-02055-5 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-12-05 · Nature biomedical engineering</small><a href="https://europepmc.org/article/MED/38052996">Inflammation-induced subcutaneous neovascularization for the long-term survival of encapsulated islets without immunosuppression.</a><small>MED/38052996 &nbsp; 10.1038/s41551-023-01145-8 &nbsp; devices main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-12-22 · Endocrine journal</small><a href="https://europepmc.org/article/MED/38143085">Encapsulated human islets in alginate fiber maintain long-term functionality.</a><small>MED/38143085 &nbsp; 10.1507/endocrj.ej23-0474 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-08-28 · Clinical diabetes : a publication of the American Diabetes Association</small><a href="https://europepmc.org/article/MED/38230336">Beneficial Effects of Control-IQ Automated Insulin Delivery in Basal-Bolus and Basal-Only Insulin Users With Type 2 Diabetes.</a><small>MED/38230336 &nbsp; 10.2337/cd23-0025 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-02-04 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/38311881">A qualitative study of the perceptions and experiences of participants and healthcare professionals in the DiRECT-Australia type 2 diabetes remission service.</a><small>MED/38311881 &nbsp; 10.1111/dme.15301 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-02-08 · Journal of diabetes research</small><a href="https://europepmc.org/article/MED/38361965">Translation of a Diabetes Remission Service into Australian Primary Care: Findings from the Evaluation of DiRECT-Australia.</a><small>MED/38361965 &nbsp; 10.1155/2024/2350551 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-02-01 · JAMA</small><a href="https://europepmc.org/article/MED/38411644">Long-Term Outcomes of Medical Management vs Bariatric Surgery in Type 2 Diabetes.</a><small>MED/38411644 &nbsp; 10.1001/jama.2024.0318 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-02-26 · The lancet. Diabetes &amp; endocrinology</small><a href="https://europepmc.org/article/MED/38423026">5-year follow-up of the randomised Diabetes Remission Clinical Trial (DiRECT) of continued support for weight loss maintenance in the UK: an extension study.</a><small>MED/38423026 &nbsp; 10.1016/s2213-8587(23)00385-6 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-03-15 · Journal of biomedical materials research. Part A</small><a href="https://europepmc.org/article/MED/38488241">pO2 reporter composite hydrogel macroencapsulation devices for magnetic resonance imaging oxygen quantification.</a><small>MED/38488241 &nbsp; 10.1002/jbm.a.37707 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-07-01 · Diabetes</small><a href="https://europepmc.org/article/MED/38603470">Efficient Vascular and Neural Engraftment of Stem Cell-Derived Islets.</a><small>MED/38603470 &nbsp; 10.2337/db23-0123 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-04-30 · Cell discovery</small><a href="https://europepmc.org/article/MED/38684699">Treating a type 2 diabetic patient with impaired pancreatic islet function by personalized endoderm stem cell-derived islet tissue.</a><small>MED/38684699 &nbsp; 10.1038/s41421-024-00662-3 &nbsp; focused case</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-05-24 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/38785209">Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes.</a><small>MED/38785209 &nbsp; 10.1056/nejmoa2403347 &nbsp; benchmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-06-04 · Islets</small><a href="https://europepmc.org/article/MED/38833523">Characterizing the effects of Dechlorane Plus on β-cells: a comparative study across models and species.</a><small>MED/38833523 &nbsp; 10.1080/19382014.2024.2361996 &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-07-01 · Cell metabolism</small><a href="https://europepmc.org/article/MED/38959864">Proteomic predictors of individualized nutrient-specific insulin secretion in health and disease.</a><small>MED/38959864 &nbsp; 10.1016/j.cmet.2024.06.001 &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-07-03 · International journal of nanomedicine</small><a href="https://europepmc.org/article/MED/38979532">Bone Marrow Mesenchymal Stem Cell-Derived Nanovesicles Containing H8 Improve Hepatic Glucose and Lipid Metabolism and Exert Ameliorative Effects in Type 2 Diabetes.</a><small>MED/38979532 &nbsp; 10.2147/ijn.s455021 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-11-17 · Frontiers in transplantation</small><a href="https://europepmc.org/article/MED/38993891">Hypoxia within subcutaneously implanted macroencapsulation devices limits the viability and functionality of densely loaded islets.</a><small>MED/38993891 &nbsp; 10.3389/frtra.2023.1257029 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-05-05 · Cold Spring Harbor perspectives in medicine</small><a href="https://europepmc.org/article/MED/39074874">Advances in Islet Transplantation and the Future of Stem Cell-Derived Islets to Treat Diabetes.</a><small>MED/39074874 &nbsp; 10.1101/cshperspect.a041624 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-07-26 · Transplant international : official journal of the European Society for Organ Transplantation</small><a href="https://europepmc.org/article/MED/39131791">Cautious Optimism Warranted for Stem Cell-Derived Islet Transplantation in Type 2 Diabetes.</a><small>MED/39131791 &nbsp; 10.3389/ti.2024.13358 &nbsp; advanced citing focused type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-08-17 · The Lancet regional health. Southeast Asia</small><a href="https://europepmc.org/article/MED/39253354">A service evaluation of weight management for glycaemic control and remission of type 2 diabetes using traditional food in Nepal (Ho-DIRECT NEPAL): a single-arm trial.</a><small>MED/39253354 &nbsp; 10.1016/j.lansea.2024.100465 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-09-23 · Advanced materials (Deerfield Beach, Fla.)</small><a href="https://europepmc.org/article/MED/39308296">High-Efficiency, Prevascularization-Free Macroencapsulation System for Subcutaneous Transplantation of Pancreatic Islets for Enhanced Diabetes Treatment.</a><small>MED/39308296 &nbsp; 10.1002/adma.202408329 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-09-25 · Cell</small><a href="https://europepmc.org/article/MED/39326417">Transplantation of chemically induced pluripotent stem-cell-derived islets under abdominal anterior rectus sheath in a type 1 diabetes patient.</a><small>MED/39326417 &nbsp; 10.1016/j.cell.2024.09.004 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-09-25 · Transplantation direct</small><a href="https://europepmc.org/article/MED/39328250">Clinical Translation and Implementation of a Bioartificial Pancreas Therapy: A Qualitative Study Exploring the Perspectives of People With Type 1 Diabetes.</a><small>MED/39328250 &nbsp; 10.1097/txd.0000000000001711 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-10-02 · Biomimetics (Basel, Switzerland)</small><a href="https://europepmc.org/article/MED/39451804">The Role of the Pancreatic Extracellular Matrix as a Tissue Engineering Support for the Bioartificial Pancreas.</a><small>MED/39451804 &nbsp; 10.3390/biomimetics9100598 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-10-17 · Journal of clinical &amp; translational endocrinology</small><a href="https://europepmc.org/article/MED/39502713">The bio-artificial pancreas to treat type 1 diabetes: Perspectives from healthcare professionals in the Netherlands.</a><small>MED/39502713 &nbsp; 10.1016/j.jcte.2024.100372 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-01-01 · Nature reviews. Endocrinology</small><a href="https://europepmc.org/article/MED/39528564">Autologous stem-cell derived islets - the ultimate frontier in diabetes mellitus?</a><small>MED/39528564 &nbsp; 10.1038/s41574-024-01064-x &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-11-17 · American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons</small><a href="https://europepmc.org/article/MED/39557121">A novel intravascular bioartificial pancreas device shows safety and islet functionality over 30 days in nondiabetic swine.</a><small>MED/39557121 &nbsp; 10.1016/j.ajt.2024.11.012 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-11-22 · Journal of diabetes investigation</small><a href="https://europepmc.org/article/MED/39575893">Toward a cure for diabetes: iPSC and ESC-derived islet cell transplantation trials.</a><small>MED/39575893 &nbsp; 10.1111/jdi.14366 &nbsp; advanced citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-06-12 · Journal of diabetes and metabolic disorders</small><a href="https://europepmc.org/article/MED/39610528">The role of fetal pancreatic islet cell transplantation in the treatment of type 2 diabetes mellitus.</a><small>MED/39610528 &nbsp; 10.1007/s40200-024-01448-w &nbsp; advanced type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-07-18 · Transplantation</small><a href="https://europepmc.org/article/MED/39656525">Scalable Bioreactor-based Suspension Approach to Generate Stem Cell-derived Islets From Healthy Donor-derived iPSCs.</a><small>MED/39656525 &nbsp; 10.1097/tp.0000000000005108 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-12-12 · ACS applied materials &amp; interfaces</small><a href="https://europepmc.org/article/MED/39665438">Macroencapsulation Device with Anti-inflammatory Membrane Modification Enhances Long-Term Viability and Function of Transplanted β Cells.</a><small>MED/39665438 &nbsp; 10.1021/acsami.4c14057 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-12-18 · Gut microbes</small><a href="https://europepmc.org/article/MED/39694919">The regulatory effect of chitooligosaccharides on islet inflammation in T2D individuals after islet cell transplantation: the mechanism behind Candida albicans abundance and macrophage polarization.</a><small>MED/39694919 &nbsp; 10.1080/19490976.2024.2442051 &nbsp; advanced</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-12-26 · Biomaterials</small><a href="https://europepmc.org/article/MED/39754965">Hydrogel injection molded complex macroencapsulation device geometry improves long-term cell therapy viability and function in the rat omentum transplant site.</a><small>MED/39754965 &nbsp; 10.1016/j.biomaterials.2024.123040 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-01-11 · Journal of bioscience and bioengineering</small><a href="https://europepmc.org/article/MED/39800606">Fabrication of phospholipid polymer-modified alginate hydrogels for bioartificial pancreas.</a><small>MED/39800606 &nbsp; 10.1016/j.jbiosc.2024.12.008 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-11-08 · Annals of translational medicine</small><a href="https://europepmc.org/article/MED/39817230">Insulin-producing cells derived from expandable stem cell-derived endoderm are effective for the treatment of type 2 diabetes.</a><small>MED/39817230 &nbsp; 10.21037/atm-24-129 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-01-21 · Frontiers in immunology</small><a href="https://europepmc.org/article/MED/39906747">Islet organoids: a new hope for islet transplantation in diabetes.</a><small>MED/39906747 &nbsp; 10.3389/fimmu.2024.1540209 &nbsp; advanced citing focused wx</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-01-24 · Frontiers in immunology</small><a href="https://europepmc.org/article/MED/39926598">Deciphering the role of metal ion transport-related genes in T2D pathogenesis and immune cell infiltration via scRNA-seq and machine learning.</a><small>MED/39926598 &nbsp; 10.3389/fimmu.2024.1479166 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-02-14 · Macromolecular rapid communications</small><a href="https://europepmc.org/article/MED/39950714">Mesoporous Semi-Permeable Flexible Polyurethane Membranes: Advancing Bioartificial Pancreas Design for Type 1 Diabetes Treatment.</a><small>MED/39950714 &nbsp; 10.1002/marc.202500049 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-02-03 · JAMA network open</small><a href="https://europepmc.org/article/MED/39951268">Automated Insulin Delivery in Adults With Type 2 Diabetes: A Nonrandomized Clinical Trial.</a><small>MED/39951268 &nbsp; 10.1001/jamanetworkopen.2024.59348 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-06-01 · Diabetes</small><a href="https://europepmc.org/article/MED/40029687">Intermittent Low-Magnitude Pressure Applied Across Macroencapsulation Devices Enables Physiological Insulin Delivery Dynamics.</a><small>MED/40029687 &nbsp; 10.2337/db24-0818 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-02-19 · Frontiers in immunology</small><a href="https://europepmc.org/article/MED/40046060">Na+/K+-ATPase: a multifunctional target in type 2 diabetes and pancreatic islets.</a><small>MED/40046060 &nbsp; 10.3389/fimmu.2025.1555310 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-03-12 · PloS one</small><a href="https://europepmc.org/article/MED/40073008">Supporting islet function in a PVDF membrane based macroencapsulation delivery device by solvent non-solvent casting using PVP.</a><small>MED/40073008 &nbsp; 10.1371/journal.pone.0298114 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-03-19 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/40105270">A Randomized Trial of Automated Insulin Delivery in Type 2 Diabetes.</a><small>MED/40105270 &nbsp; 10.1056/nejmoa2415948 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-05-29 · NPJ Regenerative medicine</small><a href="https://europepmc.org/article/MED/40442082">Scale up manufacturing approach for production of human induced pluripotent stem cell-derived islets using Vertical Wheel® bioreactors.</a><small>MED/40442082 &nbsp; 10.1038/s41536-025-00409-y &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-06-11 · Pathobiology : journal of immunopathology, molecular and cellular biology</small><a href="https://europepmc.org/article/MED/40499525">The Future of Diabetes Care: Exploring the Potential of Bioartificial Pancreas and Do-It-Yourself Artificial Pancreas System Innovations.</a><small>MED/40499525 &nbsp; 10.1159/000546926 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-06-20 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/40544428">Stem Cell-Derived, Fully Differentiated Islets for Type 1 Diabetes.</a><small>MED/40544428 &nbsp; 10.1056/nejmoa2506549 &nbsp; proof main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-06-09 · Regenerative therapy</small><a href="https://europepmc.org/article/MED/40547419">Cell macroencapsulation devices in contemporary research: A systematic review.</a><small>MED/40547419 &nbsp; 10.1016/j.reth.2025.05.013 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-07-01 · World journal of diabetes</small><a href="https://europepmc.org/article/MED/40697599">Stem cell therapy for diabetes: Advances, prospects, and challenges.</a><small>MED/40697599 &nbsp; 10.4239/wjd.v16.i7.107344 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-08-04 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/40757665">Survival of Transplanted Allogeneic Beta Cells with No Immunosuppression.</a><small>MED/40757665 &nbsp; 10.1056/nejmoa2503822 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-08-01 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/40768729">A Randomized Trial of Automated Insulin Delivery in Type 2 Diabetes. Reply.</a><small>MED/40768729 &nbsp; 10.1056/nejmc2507995 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-08-08 · Journal of autoimmunity</small><a href="https://europepmc.org/article/MED/40782630">Transcriptomics of autoimmune diseases identifies FGFR1 as a target for pancreatic β-cell protection.</a><small>MED/40782630 &nbsp; 10.1016/j.jaut.2025.103469 &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-08-08 · Cell stem cell</small><a href="https://europepmc.org/article/MED/40782792">Reconstruction of endocrine subtype-complete human pluripotent stem cell-derived islets with capacity for hypoglycemia protection in vivo.</a><small>MED/40782792 &nbsp; 10.1016/j.stem.2025.07.006 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-08-11 · Nature communications</small><a href="https://europepmc.org/article/MED/40789835">A continuously oxygenated macroencapsulation system enables high-density packing and delivery of insulin-secreting cells.</a><small>MED/40789835 &nbsp; 10.1038/s41467-025-62271-2 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-08-18 · Nature medicine</small><a href="https://europepmc.org/article/MED/40825870">Gene editing enables islet transplantation without immunosuppression.</a><small>MED/40825870 &nbsp; 10.1038/d41591-025-00053-5 &nbsp; immune</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-07-16 · Carbohydrate polymers</small><a href="https://europepmc.org/article/MED/40912788">Carboxymethyl chitosan/oxidized carboxymethyl starch Schiff base hydrogels containing fasudil for islet encapsulation and transplantation.</a><small>MED/40912788 &nbsp; 10.1016/j.carbpol.2025.124069 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-12-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/40953318">Adults With Type 2 Diabetes Benefit From Automated Insulin Delivery Irrespective of C-Peptide Level.</a><small>MED/40953318 &nbsp; 10.2337/dc25-1125 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-10-21 · Internal and emergency medicine</small><a href="https://europepmc.org/article/MED/41118107">Bridging innovation and clinical impact: advances and challenges in beta cell replacement therapies.</a><small>MED/41118107 &nbsp; 10.1007/s11739-025-04152-6 &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-10-31 · Diabetologia</small><a href="https://europepmc.org/article/MED/41174263">Pharmacological therapies for type 2 diabetes: future approaches.</a><small>MED/41174263 &nbsp; 10.1007/s00125-025-06581-6 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-11-14 · Diabetes technology &amp; therapeutics</small><a href="https://europepmc.org/article/MED/41264341">Simplified Meal Bolus Strategies with Control-IQ+ Automated Insulin Delivery Are Safe and Effective in Adults with Type 2 Diabetes.</a><small>MED/41264341 &nbsp; 10.1177/15209156251395035 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-11-15 · Journal of tissue engineering and regenerative medicine</small><a href="https://europepmc.org/article/MED/41281884">The Chorioallantoic Membrane as a Platform for Developing Vascularized Cell Macroencapsulation Devices.</a><small>MED/41281884 &nbsp; 10.1155/term/5577199 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-02-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/41348329">Automated Insulin Delivery Is Beneficial in Adults With Insulin-Treated Type 2 Diabetes With and Without GAD65 Antibodies.</a><small>MED/41348329 &nbsp; 10.2337/dc25-2059 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/41358881">11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes-2026.</a><small>MED/41358881 &nbsp; 10.2337/dc26-s011 &nbsp; care</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/41358882">8. Obesity and Weight Management for the Prevention and Treatment of Diabetes: Standards of Care in Diabetes-2026.</a><small>MED/41358882 &nbsp; 10.2337/dc26-s008 &nbsp; care</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/41358889">7. Diabetes Technology: Standards of Care in Diabetes-2026.</a><small>MED/41358889 &nbsp; 10.2337/dc26-s007 &nbsp; care</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/41358900">9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2026.</a><small>MED/41358900 &nbsp; 10.2337/dc26-s009 &nbsp; care</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-12-12 · Stem cell research &amp; therapy</small><a href="https://europepmc.org/article/MED/41382238">Mesenchymal stem cell-derived extracellular vesicles for disease therapy by regulating ferroptosis: focus on diabetes mellitus and diabetic complications.</a><small>MED/41382238 &nbsp; 10.1186/s13287-025-04852-y &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-12-01 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/41406458">Allogeneic Beta Cells with No Immunosuppression. Reply.</a><small>MED/41406458 &nbsp; 10.1056/nejmc2516172 &nbsp; landmarks</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-01 · Macromolecular bioscience</small><a href="https://europepmc.org/article/MED/41556740">Maturation of Pancreatic Spheroids within Macroencapsulation Devices to Tissue-Like Structures by a 3D-Printed Bioreactor.</a><small>MED/41556740 &nbsp; 10.1002/mabi.202500603 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-23 · Diabetes technology &amp; therapeutics</small><a href="https://europepmc.org/article/MED/41574573">Consistent Benefit of Control-IQ+ Automated Insulin Delivery Across a Range of Characteristics of Adults with Type 2 Diabetes.</a><small>MED/41574573 &nbsp; 10.1177/15209156261416920 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-20 · Cells</small><a href="https://europepmc.org/article/MED/41597265">Stem Cell-Derived Beta-Cell Therapies: Encapsulation Advances and Immunological Hurdles in Diabetes Treatment.</a><small>MED/41597265 &nbsp; 10.3390/cells15020191 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-28 · Cell research</small><a href="https://europepmc.org/article/MED/41606169">Zinc accumulation-induced integrated stress response triggers β-cell identity loss.</a><small>MED/41606169 &nbsp; 10.1038/s41422-026-01222-y &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-01-29 · Annual review of biomedical engineering</small><a href="https://europepmc.org/article/MED/41609637">Type 1 Diabetes and Islet Encapsulation: From Historical Milestones to Cutting-Edge Advances.</a><small>MED/41609637 &nbsp; 10.1146/annurev-bioeng-110824-024435 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-02-26 · The lancet. Diabetes &amp; endocrinology</small><a href="https://europepmc.org/article/MED/41765034">Autologous and allogeneic stem cell-derived islet therapy in three recipients with type 1 diabetes and complete loss of endogenous pancreatic β-cell function pretransplant.</a><small>MED/41765034 &nbsp; 10.1016/s2213-8587(25)00423-1 &nbsp; proof main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-03-17 · Cells</small><a href="https://europepmc.org/article/MED/41892322">Engineering Stem Cells for Islet Replacement Therapy: Recent Advances and Barriers for Clinical Translation.</a><small>MED/41892322 &nbsp; 10.3390/cells15060532 &nbsp; advanced</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-03-29 · Diabetic medicine : a journal of the British Diabetic Association</small><a href="https://europepmc.org/article/MED/41904649">Cost-effectiveness of the diabetes remission clinical trial (DiRECT)/Counterweight-Plus weight management programme, based on 5-year follow-up.</a><small>MED/41904649 &nbsp; 10.1111/dme.70306 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-04-25 · Diabetes &amp; metabolic syndrome</small><a href="https://europepmc.org/article/MED/42085779">Endoplasmic reticulum stress in diabetes mellitus: A comprehensive review of emerging insights and recent progress.</a><small>MED/42085779 &nbsp; 10.1016/j.dsx.2026.103420 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-05-18 · Transplantation</small><a href="https://europepmc.org/article/MED/42150118">The Elusive Definition of Type 2 Diabetes in the Context of Pancreas Transplantation: Summary of the International Pancreas and Islet Transplantation Association Pre-congress Meeting.</a><small>MED/42150118 &nbsp; 10.1097/tp.0000000000005757 &nbsp; advanced type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-07-10 · The New England journal of medicine</small><a href="https://europepmc.org/article/MED/42430558">Long-Term Survival of Hypoimmune Allogeneic Islets without Immunosuppression.</a><small>MED/42430558 &nbsp; 10.1056/nejmc2604408 &nbsp; immune</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-07-08 · Frontiers in immunology</small><a href="https://europepmc.org/article/MED/42488684">Development and trend of stem cell therapy for diabetes: a comprehensive review based on knowledge visualization.</a><small>MED/42488684 &nbsp; 10.3389/fimmu.2026.1856373 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-07-17 · Food science &amp; nutrition</small><a href="https://europepmc.org/article/MED/42491661">Microbiota-Targeted Chitooligosaccharides Intervention Restores Glucose Homeostasis After Islet Cell Transplantation in Rapamycin-Treated Mice.</a><small>MED/42491661 &nbsp; 10.1002/fsn3.72122 &nbsp; advanced</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-07-01 · Medicine</small><a href="https://europepmc.org/article/MED/42499104">Perioperative nursing care for a patient undergoing image-guided planned autologous islet transplantation after total pancreatectomy: A case report.</a><small>MED/42499104 &nbsp; 10.1097/md.0000000000049965 &nbsp; advanced</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-07-27 · RSC advances</small><a href="https://europepmc.org/article/MED/42516285">Immunosuppression-free electrospun macroencapsulation devices with immunoprotective features for cell transplantation therapies.</a><small>MED/42516285 &nbsp; 10.1039/d6ra03535c &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-08-11 · Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists</small><a href="https://europepmc.org/article/MED/42580627">Early Consideration of Automated Insulin Delivery in Type 2 Diabetes: A Critical Review.</a><small>MED/42580627 &nbsp; 10.1016/j.eprac.2026.08.005 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-08-14 · Nature biomedical engineering</small><a href="https://europepmc.org/article/MED/42601420">Biomimetic zona pellucida-encapsulated islets for sustained glycaemic control in immunocompetent mice.</a><small>MED/42601420 &nbsp; 10.1038/s41551-026-01775-8 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-09-03 · Expert opinion on biological therapy</small><a href="https://europepmc.org/article/MED/42626948">Gene-edited hypoimmune islets as a cure for type 1 diabetes: a review of the immunological challenges.</a><small>MED/42626948 &nbsp; 10.1080/14712598.2026.2721412 &nbsp; gene</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-08-01 · Global health &amp; medicine</small><a href="https://europepmc.org/article/MED/42670425">Effectiveness of human induced pluripotent stem cell-derived β-like cell/islet transplantation in animal models of diabetes: A meta-analysis of preclinical studies.</a><small>MED/42670425 &nbsp; 10.35772/ghm.2026.01008 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-09-24 · Artificial organs</small><a href="https://europepmc.org/article/MED/42779267">Engineering an Implantable Bioartificial Pancreas to Balance Transport, Containment, and Retrieval.</a><small>MED/42779267 &nbsp; 10.1111/aor.70254 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-10-01 · Transplantation</small><a href="https://europepmc.org/article/MED/42821872">Summary Report of the Fifth International Pancreas and Islet Transplant Association Summit on Stem Cell-derived Islets.</a><small>MED/42821872 &nbsp; 10.1097/tp.0000000000005783 &nbsp; proof main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2027-01-01 · Diabetes care</small><a href="https://europepmc.org/article/MED/42844027">A Multicenter 13-Week Evaluation of the twiist Automated Insulin Delivery System in Insulin-Treated Type 2 Diabetes: The twiist-T2D Pivotal Trial.</a><small>MED/42844027 &nbsp; 10.2337/dc26-1270 &nbsp; aid</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-10-01 · Journal of diabetes</small><a href="https://europepmc.org/article/MED/42860317">Human β-Cell Dedifferentiation and Diabetes.</a><small>MED/42860317 &nbsp; 10.1111/1753-0407.70280 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-07-01 · Fluids (Basel, Switzerland)</small><a href="https://europepmc.org/article/MED/42872264">Mathematical and Computational Modeling of Poroelastic Cell Scaffolds Used in the Design of an Implantable Bioartificial Pancreas.</a><small>MED/42872264 &nbsp; 10.3390/fluids7070222 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-10-08 · Frontiers in bioengineering and biotechnology</small><a href="https://europepmc.org/article/MED/42923301">The capsule was never just a capsule: what islet encapsulation is for, now that immunoisolation is no longer its job.</a><small>MED/42923301 &nbsp; 10.3389/fbioe.2026.1943061 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-08-06 · Stem cell research &amp; therapy</small><a href="https://europepmc.org/article/MED/42972590">Emerging molecular and cellular therapeutics for type 2 diabetes: integrating stem cell and miRNA approaches toward precision medicine.</a><small>MED/42972590 &nbsp; 10.1186/s13287-026-05202-2 &nbsp; citing</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-11-18 · Nature nanotechnology</small><a href="https://europepmc.org/article/MED/43052467">Pluripotent stem cell-derived extracellular vesicles for systemic immune modulation in diabetes therapy.</a><small>MED/43052467 &nbsp; 10.1038/s41565-026-02320-z &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-12-01 · ACS applied materials &amp; interfaces</small><a href="https://europepmc.org/article/MED/43063494">Heparin-Decorated Hydrogel Microspheres Enable Bioactive Islet Encapsulation and Sustained Glycemic Control in Diabetic Mice.</a><small>MED/43063494 &nbsp; 10.1021/acsami.6c15035 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-11-25 · Journal of diabetes investigation</small><a href="https://europepmc.org/article/MED/43081837">Adverse effects of human islet amyloid polypeptide on islet transplantation outcomes.</a><small>MED/43081837 &nbsp; 10.1111/jdi.70500 &nbsp; advanced</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-08-26 · Stem cell research &amp; therapy</small><a href="https://europepmc.org/article/MED/43099689">Advances in stem cell-derived β-cell replacement therapy for T2D.</a><small>MED/43099689 &nbsp; 10.1186/s13287-026-05256-2 &nbsp; focused wx</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-11-19 · Materials today. Bio</small><a href="https://europepmc.org/article/MED/43141737">Developing structurally stable, anti-fibrotic, fibrous core-shell islet encapsulation devices with no limitation in length for treating type 1 diabetes.</a><small>MED/43141737 &nbsp; 10.1016/j.mtbio.2026.103848 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-12-10 · Nature communications</small><a href="https://europepmc.org/article/MED/43167290">FXR and BET signaling orchestrate to protect β cells in preclinical models of diabetes.</a><small>MED/43167290 &nbsp; 10.1038/s41467-026-80239-8 &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1993-02-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/8442295">Reversal of type II diabetes by pancreas islet transplant in four separate animal models of type II diabetes.</a><small>MED/8442295 &nbsp;  &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1995-12-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/8539892">Islet transplantation in type II diabetes.</a><small>MED/8539892 &nbsp;  &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1995-12-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/8539893">Reversal of type II (NIDDM) diabetes by pancreas islet transplantation: an emerging new concept in pathophysiology of an enigmatic disease.</a><small>MED/8539893 &nbsp;  &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1997-02-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/9123506">Donor bone marrow infusions in conjunction with liver-islet allotransplantation in patients with type 2 diabetes.</a><small>MED/9123506 &nbsp; 10.1016/s0041-1345(96)00448-4 &nbsp; type2</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 1997-06-01 · Transplantation proceedings</small><a href="https://europepmc.org/article/MED/9193608">Liver-islet transplantation in type 2 diabetes.</a><small>MED/9193608 &nbsp; 10.1016/s0041-1345(97)00314-x &nbsp; type2</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-06-14 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00214786">Pancreatic Islet Cell Transplantation</a><small>NCT00214786 &nbsp;  &nbsp; cells registry</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2019-10-18 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00239187">A Study in Type 2 Diabetic Patients With Repeated Doses of E1 in Combination With G1</a><small>NCT00239187 &nbsp;  &nbsp; cells trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2020-12-17 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00260156">A Clinical Study to Assess the Effect of Vildagliptin on Beta Cell Function in Drug Naive Patients With Type 2 Diabetes</a><small>NCT00260156 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2014-09-09 · TERMINATED</small><a href="https://clinicaltrials.gov/study/NCT00260234">Safety and Efficacy of PEG-Encapsulated Islet Allografts Implanted in Type I Diabetic Recipients</a><small>NCT00260234 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2012-03-02 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00321256">Human Islet Transplantation in Brittle Type 1 Diabetes Mellitus. The GRAGIL 2 Study.</a><small>NCT00321256 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2015-10-21 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00644241">Efficacy Of Autologous Bone Marrow Derived Stem Cell Transplantation In Patients With Type 2 Diabetes Mellitus</a><small>NCT00644241 &nbsp;  &nbsp; cells trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-03-15 · WITHDRAWN</small><a href="https://clinicaltrials.gov/study/NCT00790257">Safety and Efficacy Study of Encapsulated Human Islets Allotransplantation to Treat Type 1 Diabetes</a><small>NCT00790257 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2013-12-30 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT00798785">Long-term Function of Beta Cell Allografts in Non-uremic Type 1 Diabetic Patients</a><small>NCT00798785 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2013-04-22 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00843479">The Aging Endocrine Pancreas: Characterization of the Entero-insular Axis Physiology in the Elderly</a><small>NCT00843479 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2014-12-10 · TERMINATED</small><a href="https://clinicaltrials.gov/study/NCT00870831">Islet Function and Clinical Analyses of Transplant Recipients</a><small>NCT00870831 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-10-20 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT00940173">Open-label Investigation of the Safety and Effectiveness of DIABECELL(R) in Patients With Type I Diabetes Mellitus</a><small>NCT00940173 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2013-07-15 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01106690">The CANTATA-MP Trial (CANagliflozin Treatment and Trial Analysis - Metformin and Pioglitazone)</a><small>NCT01106690 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2025-11-28 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01123187">Islet Cell Transplantation in Patients With Type I Diabetes With Previous Kidney Transplantation</a><small>NCT01123187 &nbsp;  &nbsp; cells registry</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2021-03-11 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01220856">Reparixin in Pancreatic Islet Transplantation</a><small>NCT01220856 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-06-07 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01414660">Evolution of Interleukin 7, Fat Mass and Metabolic Profile Before and After Transplantation</a><small>NCT01414660 &nbsp;  &nbsp; trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2012-08-14 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01420692">The Effects of Insulin Detemir and Gliclazide-MR Treatments on Endothelial Functions in Patients With Type 2 Diabetes</a><small>NCT01420692 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-05-08 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01434901">The Effects of Bethanechol on Glucose Homeostasis</a><small>NCT01434901 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-03-10 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01472341">Beta-Cell Dysfunction and Insulin Resistance Among Italian Patients With Type 2 Diabetes (MK-0000-113)</a><small>NCT01472341 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2015-03-17 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01736228">Open-label Investigation of the Safety and Efficacy of DIABECELL in Patients With Type 1 Diabetes Mellitus</a><small>NCT01736228 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-10-20 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01739829">Open-label Investigation of the Safety and Effectiveness of DIABECELL® in Patients With Type 1 Diabetes Mellitus</a><small>NCT01739829 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2025-11-19 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01839448">Abnormal Post-partum Glucose Metabolism After Gestational Diabetes Diagnosed Before or After 24 Weeks of Gestation</a><small>NCT01839448 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2015-12-15 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT01901861">Effect of the DPP-4 Inhibitor Sitagliptin on Islet Function After Mixed Meal in Patients With Type 2 Diabetes</a><small>NCT01901861 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-04-28 · ACTIVE_NOT_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT02064309">An Open Label, Pilot Investigation, to Assess the Safety and Efficacy of Transplantation of Macro-encapsulated Human Islets Within the Bioartificial Pancreas Beta-Air in Patients With Type 1 Diabetes Mellitus</a><small>NCT02064309 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-10-20 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02105324">The Summer Camp Study 2: Blood Glucose Control With a Bi-Hormonal Endocrine Pancreas</a><small>NCT02105324 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2022-03-24 · TERMINATED</small><a href="https://clinicaltrials.gov/study/NCT02239354">A Safety, Tolerability, and Efficacy Study of VC-01™ Combination Product in Subjects With Type I Diabetes Mellitus</a><small>NCT02239354 &nbsp;  &nbsp; prototypes controls</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-06-20 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02304081">Saxagliptin in Combination With Dapagliflozin - Effects on Islet Cell Function</a><small>NCT02304081 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2016-02-24 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02401880">Effects of Linagliptin in Addition to Empagliflozin on Islet Cell Physiology</a><small>NCT02401880 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2023-08-14 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02411253">Low-dose rhIL-2 in Patients With Recently-diagnosed Type 1 Diabetes</a><small>NCT02411253 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-03-02 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02472951">Cut Down on Carbohydrate Usage in the Diet of Type 2 Diabetes - Mechanisms of Effective Therapy of Diabetes by Selective Choice of Macronutrients - The Phenotype Study</a><small>NCT02472951 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2019-09-25 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02505308">Defining the Molecular and Physiological Mechanisms of Pancreatic Islet Cell Dysfunction Which Lead to Type 2 Diabetes</a><small>NCT02505308 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2019-02-25 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02647320">12-Week Study of DS-8500a in Subjects With Type 2 Diabetes Mellitus on Metformin</a><small>NCT02647320 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-01-18 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02662400">Assessment of Insulin Sensitivity and β Cell Function by Clamps Studies</a><small>NCT02662400 &nbsp;  &nbsp; cells trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-03-02 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02764021">Cut Down on Carbohydrate Usage in the Diet of Type 2 Diabetes</a><small>NCT02764021 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2022-01-19 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02801448">Clinical Trial With Broccoli Sprout Extract to Patients With Type 2 Diabetes</a><small>NCT02801448 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-12-16 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT02846571">Pancreatic Islet Transplantation Into the Anterior Chamber of the Eye</a><small>NCT02846571 &nbsp;  &nbsp; cells trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2016-08-09 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02860611">Comparison of Th1 Cytokine Levels Between Type 1 and Type 2 Diabetes</a><small>NCT02860611 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2024-04-23 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02939118">One-Year Follow-up Safety Study in Subjects Previously Implanted With VC-01™</a><small>NCT02939118 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2018-01-30 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT02967354">[11C]5-Hydroxy-tryptophan PET for Assessment of Islet Mass in Type 2 Diabetes</a><small>NCT02967354 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-04-10 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT03106246">Circulating Extracellular Vesicles Released by Human Islets of Langerhans</a><small>NCT03106246 &nbsp;  &nbsp; trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2024-12-03 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT03163511">A Safety, Tolerability, and Efficacy Study of VC-02™ Combination Product in Subjects With Type 1 Diabetes Mellitus and Hypoglycemia Unawareness</a><small>NCT03163511 &nbsp;  &nbsp; controls</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2017-06-08 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT03180281">Therapies on Newly Diagnosed Type 2 Diabetes Patients With High Glucose Toxicity Which Protect Islet β Cell</a><small>NCT03180281 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2019-02-05 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT03390231">Stem Cell Educator Therapy in Diabetes</a><small>NCT03390231 &nbsp;  &nbsp; cells registry</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2019-09-24 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT04014192">Effects of SGLT2 Inhibitors on Islet Cell Function and Insulin Sensitivity in Patients of Type 2 Diabetes Mellitus</a><small>NCT04014192 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2022-08-02 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT04057846">Lumen Apposing Metal Stents vs Double Pigtail Stents</a><small>NCT04057846 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2020-03-12 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT04306406">Molecular Mechanisms of Raspberries Effect on Insulin Resistance and Inflammation</a><small>NCT04306406 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2022-05-09 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT04335513">Trial of Early Initiation of CGM-Guided Insulin Therapy in Stage 2 T1D</a><small>NCT04335513 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2021-01-05 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT04489966">Effects of Aerobic Training on Pancreatic Fat and Cognitive Function in T2DM Patients</a><small>NCT04489966 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2020-11-25 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT04643171">Oxidative Stress in Response to Electroacupuncture Against Physical Activity in Diabetic Patients</a><small>NCT04643171 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2021-04-08 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT04662866">Effects of Glucose Lowering Agents in South Asian Women With Impaired Glucose Tolerance or Impaired Fasting Glucose</a><small>NCT04662866 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2023-10-18 · TERMINATED</small><a href="https://clinicaltrials.gov/study/NCT04678557">A Study to Evaluate Safety, Engraftment, and Efficacy of VC-01 in Subjects With T1 Diabetes Mellitus</a><small>NCT04678557 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-09-01 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT04786262">A Safety, Tolerability, and Efficacy Study of VX-880 and VX-017 in Participants With Type 1 Diabetes</a><small>NCT04786262 &nbsp;  &nbsp; cells controls</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-12-10 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT05313529">LIGHT-MCI Trial: GLP-1 Agonist, SGLT2 Inhibitor, and DPP-4 Inhibitor for MCI Remission in Type 2 Diabetes</a><small>NCT05313529 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2022-06-21 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT05426018">The Efficacy and Safety of Different Doses of SY-009 in Patients With Type 2 Diabetes Mellitus</a><small>NCT05426018 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2023-09-28 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT05528874">NUTRACORE, Glycaemic Index and Appetite</a><small>NCT05528874 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2025-01-10 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT05553145">The Prevalence of Autoimmune Antibodies in Patients with Type 2 Diabetes Managed by Endocrinology Vs. Primary Care</a><small>NCT05553145 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-10-09 · ACTIVE_NOT_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT05791201">A Safety, Tolerability, and Efficacy Study of VX-264 in Participants With Type 1 Diabetes</a><small>NCT05791201 &nbsp;  &nbsp; prototypes cells registry controls</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2023-08-04 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT05977205">COVID-19 Glycemic Control Study</a><small>NCT05977205 &nbsp;  &nbsp; cells trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2023-08-21 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT05990595">Evaluation of Health Effects of Adlay on Hyperlipidemia and Hyperglycemia Control</a><small>NCT05990595 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-07-09 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT06179459">Registry of Patients Undergoing Endoscopic Management of Pancreatic Fluid Collections</a><small>NCT06179459 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-03-11 · ACTIVE_NOT_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT06408311">Safety of ENC-201-CED ENCRT</a><small>NCT06408311 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2024-05-16 · NOT_YET_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT06417489">Evaluation of Efficacy and Safety of Combination Therapy of Henagliflozin Proline, Retagliptin and Metformin in New Diagnosed Type 2 Diabetes Patients</a><small>NCT06417489 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-08-21 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT06575426">A Study to Investigate Safety and Effectiveness of Porcine Pancreatic Cells (OPF-310) in Patients With Type 1 Diabetes Mellitus</a><small>NCT06575426 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2024-09-20 · UNKNOWN</small><a href="https://clinicaltrials.gov/study/NCT06605287">The Progress of Diabetes After Supaglutide Treatment in Type 2 Diabetes Patients</a><small>NCT06605287 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-09-03 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT06984185">Early Detection of Type 1 Diabetes</a><small>NCT06984185 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-04-02 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07109245">Do Antipsychotics Block Insulin Action in the Brain: is it a Class Effect?</a><small>NCT07109245 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-04-06 · ENROLLING_BY_INVITATION</small><a href="https://clinicaltrials.gov/study/NCT07118475">Autologous Islet Transplantation for Diabetes</a><small>NCT07118475 &nbsp;  &nbsp; cells registry trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-07-22 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07228195">SGLT2i Therapy in Islet Transplantation (SIT)</a><small>NCT07228195 &nbsp;  &nbsp; trials</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-02-12 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07406698">Strategic Timing of Endoscopic Interventions in Infected Necrotizing Pancreatitis</a><small>NCT07406698 &nbsp;  &nbsp; prototypes</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-04-08 · NOT_YET_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07503366">Standardized Italian netwoRk Enrolling iNdividuals With Islet-Autoantibodies</a><small>NCT07503366 &nbsp;  &nbsp; cells registry</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-09-10 · COMPLETED</small><a href="https://clinicaltrials.gov/study/NCT07522502">Metabolic and Immunoinflammatory Profiles in Adults With Newly Diagnosed Diabetes</a><small>NCT07522502 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-05-26 · NOT_YET_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07607912">Clinical, Oncological and Metabolic Effects of Pancreatic Mass Loss After Partial, Near-total and Total Pancreatectomy in Patients With Preoperative Diabetes Mellitus</a><small>NCT07607912 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-06-26 · NOT_YET_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07670871">Exocrine-Endocrine Pancreatic Crosstalk: Precision Pathways to Reframe Diabetes Pathophysiology</a><small>NCT07670871 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-07-09 · RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07693036">hUC-MSC-Exosomes for T2DM - Safety &amp; Efficacy</a><small>NCT07693036 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-09-08 · NOT_YET_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07794254">A Clinical Study to Evaluate the Safety and Efficacy of RGB-5088 in Patients With Type 2 Diabetes Mellitus</a><small>NCT07794254 &nbsp;  &nbsp; cells</small></article>
+<article data-db="ClinicalTrials.gov"><small>ClinicalTrials.gov · 2026-12-15 · NOT_YET_RECRUITING</small><a href="https://clinicaltrials.gov/study/NCT07995117">Ganagliflozin Proline for Substitution of Basal Insulin in Type 2 Diabetes Mellitus</a><small>NCT07995117 &nbsp;  &nbsp; cells</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-04-24 · </small><a href="https://europepmc.org/article/PPR/PPR1009587">A Continuously Oxygenated Macroencapsulation System Enables High-Density Packing and Delivery of Insulin-Secreting Cells</a><small>PPR/PPR1009587 &nbsp; 10.1101/2025.04.21.649806 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2025-06-10 · </small><a href="https://europepmc.org/article/PPR/PPR1034540">Pluripotent stem cell–derived extracellular vesicles for systemic immune modulation in diabetes therapy</a><small>PPR/PPR1034540 &nbsp; 10.21203/rs.3.rs-6415252/v1 &nbsp; proof</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-05-03 · </small><a href="https://europepmc.org/article/PPR/PPR1212248">Stem-Cell-Derived Islets as a Model of Human Islet Inflammation: A Comparative Analysis of Pro-inflammatory Cytokine Responses</a><small>PPR/PPR1212248 &nbsp; 10.64898/2026.05.01.722128 &nbsp; advanced focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-06-16 · </small><a href="https://europepmc.org/article/PPR/PPR1255253">A dish-to-biobank framework links β-cell nutrient-stress programs to genetic and dietary risk for Type 2 Diabetes</a><small>PPR/PPR1255253 &nbsp; 10.64898/2026.06.12.731989 &nbsp; focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-04-20 · </small><a href="https://europepmc.org/article/PPR/PPR1265899">A loss of function variant in  SLC30A8/ZnT8  drives proteomic changes associated with lowered apoptosis in human stem cell-derived islets</a><small>PPR/PPR1265899 &nbsp; 10.64898/2026.04.17.26351108 &nbsp; advanced focused</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-09-18 · </small><a href="https://europepmc.org/article/PPR/PPR1322417">Bridging scale-up to transplantation: pluripotent stem cell-derived pancreatic islet encapsulation in emulsion-generated high concentration alginate beads</a><small>PPR/PPR1322417 &nbsp; 10.64898/2026.09.12.751148 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2026-11-12 · </small><a href="https://europepmc.org/article/PPR/PPR1366113">Engineered endocrine objects tolerate hypoxia in macroencapsulation devices and enable subcutaneous engraftment in diabetic mice</a><small>PPR/PPR1366113 &nbsp; 10.64898/2026.11.10.765512 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2021-04-01 · </small><a href="https://europepmc.org/article/PPR/PPR305575">Functional, metabolic and transcriptional maturation of stem cell derived beta cells</a><small>PPR/PPR305575 &nbsp; 10.1101/2021.03.31.437748 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-01-20 · </small><a href="https://europepmc.org/article/PPR/PPR444768">Fabrication of Bioartificial Pancreas Using Decellularized Rat Testicular Tissue</a><small>PPR/PPR444768 &nbsp; 10.21203/rs.3.rs-1232880/v1 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2022-07-17 · </small><a href="https://europepmc.org/article/PPR/PPR519630">The metabolomic signature of weight loss in the Diabetes Remission Clinical Trial (DiRECT)</a><small>PPR/PPR519630 &nbsp; 10.1101/2022.07.15.22277671 &nbsp; direct</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-08-14 · </small><a href="https://europepmc.org/article/PPR/PPR705586">Complete Suspension Differentiation of Human Pluripotent Stem Cells into Pancreatic Islets Using Vertical Wheel  ®  Bioreactors</a><small>PPR/PPR705586 &nbsp; 10.1101/2023.08.09.552676 &nbsp; main</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2023-10-02 · </small><a href="https://europepmc.org/article/PPR/PPR735400">Recent Advances in the Development of Bioartificial Pancreas Using 3D Bioprinting for the Treatment of Type 1 Diabetes: A Review</a><small>PPR/PPR735400 &nbsp; 10.20944/preprints202310.0071.v1 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-08-12 · </small><a href="https://europepmc.org/article/PPR/PPR894092">Hydrogel injection molded complex macroencapsulation device geometry improves long-term cell therapy viability and function in the rat omentum transplant site</a><small>PPR/PPR894092 &nbsp; 10.1101/2024.08.11.607495 &nbsp; devices</small></article>
+<article data-db="Europe PMC"><small>Europe PMC · 2024-09-26 · </small><a href="https://europepmc.org/article/PPR/PPR917029">Crosstalk between the aryl hydrocarbon receptor and hypoxia inducible factor 1α pathways impairs downstream dioxin response in human islet models</a><small>PPR/PPR917029 &nbsp; 10.1101/2024.09.25.615065 &nbsp; focused</small></article>
+</section><script>
+const q=document.querySelector('#q'),db=document.querySelector('#db'),rows=[...document.querySelectorAll('article')];
+function update(){
+  const words=q.value.toLowerCase().trim().split(/\s+/);
+  let n=0;
+  for(const row of rows){
+    row.hidden=!!((db.value&&row.dataset.db!==db.value)||!words.every(w=>row.textContent.toLowerCase().includes(w)));
+    if(!row.hidden)n++;
+  }
+  document.querySelector('#count').textContent=n+' of '+rows.length+' records';
+}
+q.oninput=db.onchange=update;
+update();
+</script></body></html>
